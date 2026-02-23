@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details | MNC Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="events-page-body">
+
+    <!-- Navbar -->
+    <header class="events-navbar">
+        <div class="events-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>MNC<br><small>UNIVERSITY</small></span>
+        </div>
+
+        <nav class="events-nav-links">
+            <a href="index.html">Home</a>
+            <a href="events.html" class="active" id="nav-events">Events</a>
+            <a href="#" id="nav-services">Services <i class="fa-solid fa-chevron-down"
+                    style="font-size: 0.7rem;"></i></a>
+        </nav>
+
+        <div class="events-nav-actions">
+            <i class="fa-solid fa-search action-icon" id="events-search-opener"></i>
+
+            <!-- Events Search Overlay -->
+            <div class="events-search-overlay" id="events-search-overlay">
+                <div class="events-search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="events-search-input" placeholder="Search events...">
+                    <i class="fa-solid fa-xmark close-search" id="close-events-search"></i>
+                </div>
+            </div>
+
+            <div class="user-profile-dropdown" style="position: relative;">
+                <div class="user-avatar-circle" id="user-profile-btn">HA</div>
+
+                <!-- Dropdown Menu -->
+                <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+                    <div class="dropdown-user-info">
+                        <strong id="dropdown-user-name">User</strong>
+                        <span id="dropdown-user-email">email@example.com</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="student-portal.html" class="dropdown-item">My Registrations</a>
+                    <a href="profile-setup.html" class="dropdown-item">Profile</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="index.html" id="logout-btn" class="dropdown-item text-danger"><i
+                            class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="events-container">
+
+        <div class="details-top-banner">
+            <div class="details-img-col">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Event Banner" id="details-img">
+            </div>
+            <div class="details-info-col">
+                <h2 id="details-title">Event Title</h2>
+                <div class="details-meta-list">
+                    <div class="meta-item">
+                        <i class="fa-regular fa-folder-open" style="color:#ff6b6b;"></i>
+                        <span id="details-category">Category</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-location-dot" style="color:#ff6b6b;"></i>
+                        <span id="details-location">MNC University</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-regular fa-calendar" style="color:#ff6b6b;"></i>
+                        <span id="details-date">Date & Time</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-users-viewfinder" style="color:#ff6b6b;"></i>
+                        <span id="details-seats">Seats Available</span>
+                    </div>
+                </div>
+                <!-- Register Button -->
+                <button class="btn btn-primary premium-btn details-register-btn" id="details-register-btn"
+                    style="width: 100%; max-width: 400px; margin-top: 20px; background: #ea580c;">
+                    Register Now
+                </button>
+            </div>
+        </div>
+
+        <div class="details-bottom-area">
+            <div class="details-description">
+                <div class="desc-header">Description</div>
+                <div class="desc-content">
+                    <h4>Title: <span id="details-desc-title">Event Title</span></h4>
+                    <p style="margin-top: 15px; line-height: 1.6; color: #555;" id="details-desc-body">
+                        Join us for an exciting opportunity to connect, learn, and grow. This event is designed to
+                        foster innovation and bring our community together. Additional details and schedule will be
+                        provided to all registered participants via email.
+                    </p>
+                </div>
+            </div>
+            <div class="details-sidebar">
+                <div class="tip-card">
+                    <div class="tip-badge">Tip</div>
+                    <p><strong>Invite your friends</strong> and enjoy a shared experience with them 🤩</p>
+                    <button class="btn-share"><i class="fa-solid fa-share-nodes"></i> Share Now</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="details-footer">
+        <div class="footer-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>MNC<br><small>UNIVERSITY</small></span>
+            <p>MNC University is a premier research university offering a variety of opportunities. Established for
+                excellence in education and innovation.</p>
+        </div>
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>QUICK ACCESS</h4>
+                <a href="#">Events Portal</a>
+                <a href="#">All Events</a>
+                <a href="#">Campus</a>
+            </div>
+            <div class="footer-col">
+                <h4>RESOURCES</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Terms/Privacy Modal overlay -->
+    <div id="terms-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card" style="max-width: 600px;">
+            <span class="close-modal" id="close-terms-modal">&times;</span>
+            <div class="auth-container">
+                <h2 class="auth-title" id="terms-title">Terms of Service</h2>
+                <div class="terms-scroll-area" id="terms-body"
+                    style="max-height: 400px; overflow-y: auto; padding-right: 15px; margin-top: 20px; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.6; text-align: left;">
+                    <!-- Content injected by JS -->
+                </div>
+                <button class="btn auth-btn auth-btn-primary" id="accept-terms-btn" style="margin-top: 30px;">
+                    Understand & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal (Same as student-portal) -->
+    <div id="registration-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card">
+            <span class="close-modal">&times;</span>
+            <div class="auth-container">
+                <h2 class="auth-title">Event Registration</h2>
+                <p class="auth-subtitle">Fill in your details to secure your spot</p>
+                <div id="modal-event-info" class="event-info-banner mb-3"></div>
+                <form id="registration-form">
+                    <input type="hidden" id="reg-event-id">
+                    <input type="text" id="student-name" class="glass-input auth-input" placeholder="Full Name"
+                        required>
+                    <input type="email" id="student-email" class="glass-input auth-input" placeholder="Email Address"
+                        required>
+                    <input type="text" id="student-department" class="glass-input auth-input"
+                        placeholder="Department / Course" required>
+                    <p id="registration-error" class="error-msg text-center"></p>
+                    <button type="submit" class="btn auth-btn auth-btn-primary">Confirm Registration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Modal -->
+    <div id="ticket-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card">
+            <span class="close-modal">&times;</span>
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h2>Registration Confirmed!</h2>
+                    <p>Your digital pass is ready</p>
+                </div>
+                <div class="ticket-body" id="ticket-details">
+                    <!-- Ticket details injected here -->
+                </div>
+                <div class="ticket-footer">
+                    <p>Show this pass at the entrance</p>
+                    <button class="btn btn-primary premium-btn"
+                        onclick="document.getElementById('ticket-modal').classList.remove('active')">
+                        Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Side Panel -->
+    <div class="offcanvas-overlay" id="register-offcanvas-overlay"></div>
+    <div class="register-side-panel" id="register-side-panel">
+        <div class="panel-header">
+            <h2>Select Option</h2>
+            <p>Please select the option you want to register</p>
+        </div>
+        <div class="panel-body">
+            <label for="event-category-select">Select Category</label>
+            <div class="category-select-wrapper" style="margin-bottom: 20px;">
+                <i class="fa-regular fa-calendar input-icon"></i>
+                <select class="category-select" id="event-category-select">
+                    <option value="" disabled selected>Select category...</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <label for="event-subcategory-select">Select Sub-Category</label>
+            <div class="category-select-wrapper" style="margin-bottom: 30px;">
+                <i class="fa-solid fa-ticket input-icon"></i>
+                <select class="category-select" id="event-subcategory-select">
+                    <option value="" disabled selected>Select sub-category...</option>
+                    <option value="student">Student</option>
+                    <option value="faculty">Faculty</option>
+                    <option value="external">External Delegate</option>
+                    <option value="sponsor">Sponsor</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            <div class="total-amount-container" id="total-amount-container"
+                style="display: none; justify-content: space-between; align-items: center; padding: 25px 0 15px 0; border-top: 1px solid rgba(0,0,0,0.08); margin-top: 20px;">
+                <span style="font-size: 1.15rem; font-weight: 700; color: #333;">Total</span>
+                <span id="display-total-amount" style="font-size: 1.25rem; font-weight: 500; color: #333;">₹ 0.00</span>
+            </div>
+        </div>
+        <div class="panel-footer">
+            <button class="btn btn-cancel" id="close-side-panel">Cancel</button>
+            <button class="btn btn-proceed" id="proceed-registration"><i class="fa-regular fa-id-card"
+                    style="margin-right: 5px;"></i> Proceed to Registration</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Ensure UI is synced on load
+        if (typeof globalThis.syncPortalUI === 'function') {
+            globalThis.syncPortalUI();
+        }
+    </script>
+</body>
+</body>
+
+</html>

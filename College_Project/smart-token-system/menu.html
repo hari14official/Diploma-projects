@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus-Crave | Menu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .wallet-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: none;
+            /* Reset button border */
+            font-family: inherit;
+            /* Reset font */
+            font-size: 1rem;
+        }
+
+        .wallet-pill:active {
+            transform: scale(0.95);
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+            /* Chrome/Safari */
+        }
+
+        .category-pill {
+            padding: 0.5rem 1.25rem;
+            background: white;
+            border-radius: 2rem;
+            white-space: nowrap;
+            border: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-pill.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+            padding-bottom: 80px;
+            /* Space for bottom nav */
+        }
+
+        .menu-item-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.75rem;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .add-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .add-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Floating Cart Button */
+        .cart-float {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 2rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 90;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: scale(0);
+            /* Hidden by default */
+        }
+
+        .cart-float.show {
+            transform: scale(1);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            /* High z-index to be on top of everything */
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 320px;
+            transform: translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Customization Modal Styles */
+
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open .modal-card {
+            transform: translateY(0);
+        }
+
+        .option-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .option-label input {
+            margin-right: 0.5rem;
+            accent-color: var(--primary-color);
+        }
+
+        .modal-overlay.show .modal {
+            transform: translateY(0);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #eee;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+        }
+    </style>
+    <style>
+        /* Modern Customization UI */
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .option-pill-label {
+            position: relative;
+            cursor: pointer;
+            margin: 0 !important;
+            /* Override default */
+        }
+
+        .option-pill-label input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .option-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border: 2px solid #eee;
+            border-radius: 0.75rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            height: 100%;
+        }
+
+        .option-pill:hover {
+            border-color: #ddd;
+            background: #f0f0f0;
+        }
+
+        /* Checked State */
+        .option-pill-label input:checked+.option-pill {
+            background: #e8f5e9;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .option-pill .option-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .option-pill .option-price {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .option-pill-label input:checked+.option-pill .option-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Checkmark badge for active state */
+        .option-pill-label input:checked+.option-pill::after {
+            content: '✔';
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--primary-color);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" style="max-width: 600px; padding-bottom: 80px;">
+        <header class="flex justify-between items-center" style="margin-bottom: 2rem;">
+            <div>
+                <h1>Good Morning! ☀️</h1>
+                <p style="color: var(--text-secondary);">What are you craving today?</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="wallet-pill" onclick="window.location.href='wallet.html'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+                    </svg>
+                    <span id="wallet-balance">₹0.00</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div style="margin-bottom: 1.5rem; position: relative;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #999;">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search for food..."
+                style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid #eee; border-radius: 2rem; font-size: 1rem; outline: none; box-shadow: var(--shadow-sm); transition: all 0.2s;">
+        </div>
+
+        <script>
+            // Auth Guard
+            if (!localStorage.getItem('nexus_user_token')) {
+                globalThis.location.href = 'login.html';
+            }
+        </script>
+
+        <!-- Categories -->
+        <!-- Categories -->
+        <div class="category-scroll" id="category-filter">
+            <button class="category-pill active" data-category="all">
+                <span style="font-size: 1.2rem;">🍽️</span>
+                All
+            </button>
+            <button class="category-pill" data-category="offers" style="border-color: #ff6b6b; color: #ff6b6b;">
+                <span style="font-size: 1.2rem;">🔥</span>
+                Offers
+            </button>
+            <button class="category-pill" data-category="breakfast">
+                <span style="font-size: 1.2rem;">🥞</span>
+                Breakfast
+            </button>
+            <button class="category-pill" data-category="lunch">
+                <span style="font-size: 1.2rem;">🍲</span>
+                Lunch
+            </button>
+            <button class="category-pill" data-category="drinks">
+                <span style="font-size: 1.2rem;">🥤</span>
+                Drinks
+            </button>
+            <button class="category-pill" data-category="snacks">
+                <span style="font-size: 1.2rem;">🍟</span>
+                Snacks
+            </button>
+            <button class="category-pill" data-category="pizza">
+                <span style="font-size: 1.2rem;">🍕</span>
+                Pizza
+            </button>
+            <button class="category-pill" data-category="coffee">
+                <span style="font-size: 1.2rem;">☕</span>
+                Coffee
+            </button>
+            <button class="category-pill" data-category="popcorn">
+                <span style="font-size: 1.2rem;">🍿</span>
+                Popcorn
+            </button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menu-container">
+            <!-- Items injected here -->
+        </div>
+    </div>
+
+    <!-- Floating Cart Summary -->
+    <a href="checkout.html" class="cart-float" id="cart-float">
+        <div style="position: relative;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="21" r="1" />
+                <circle cx="19" cy="21" r="1" />
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+            </svg>
+            <span class="badge" id="cart-count"
+                style="position: absolute; top: -8px; right: -8px; background: var(--error-color); font-size: 0.7rem; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">0</span>
+        </div>
+        <span style="font-weight: 600;" id="cart-total">₹0.00</span>
+        <span>→</span>
+    </a>
+
+    <!-- Customization Modal -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h2 id="custom-item-name" style="margin-bottom: 0.5rem;">Customize Item</h2>
+            <p id="custom-item-price" style="color: var(--primary-color); font-weight: 600; margin-bottom: 1.5rem;">
+                ₹0.00</p>
+
+            <form id="custom-form">
+                <input type="hidden" id="custom-item-id">
+
+                <div class="option-group" id="opt-food-spice">
+                    <span class="option-title">Spice Level</span>
+                    <div class="option-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        <label class="option-pill-label">
+                            <input type="radio" name="spice" value="Mild" checked>
+                            <div class="option-pill">
+                                <span class="option-name">Mild</span>
+                            </div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="radio" name="spice" value="Medium">
+                            <div class="option-pill">
+                                <span class="option-name">Medium</span>
+                            </div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="radio" name="spice" value="Spicy">
+                            <div class="option-pill">
+                                <span class="option-name">Spicy</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-group" id="opt-drink-ice" style="display: none;">
+                    <span class="option-title">Ice Level</span>
+                    <div class="option-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        <label class="option-pill-label">
+                            <input type="radio" name="ice" value="No Ice">
+                            <div class="option-pill"><span class="option-name">No Ice</span></div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="radio" name="ice" value="Normal Ice" checked>
+                            <div class="option-pill"><span class="option-name">Normal</span></div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="radio" name="ice" value="Extra Ice">
+                            <div class="option-pill"><span class="option-name">Maximum</span></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-group" id="opt-drink-sugar" style="display: none;">
+                    <span class="option-title">Sugar Level</span>
+                    <div class="option-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        <label class="option-pill-label">
+                            <input type="radio" name="sugar" value="No Sugar">
+                            <div class="option-pill"><span class="option-name">Zero</span></div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="radio" name="sugar" value="Half Sugar">
+                            <div class="option-pill"><span class="option-name">Half</span></div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="radio" name="sugar" value="Normal Sugar" checked>
+                            <div class="option-pill"><span class="option-name">Normal</span></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-group" id="opt-food-addons">
+                    <span class="option-title">Add-ons</span>
+                    <div class="option-grid">
+                        <label class="option-pill-label">
+                            <input type="checkbox" name="addons" value="Extra Cheese">
+                            <div class="option-pill">
+                                <span class="option-name">Extra Cheese</span>
+                                <span class="option-price">+₹20</span>
+                            </div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="checkbox" name="addons" value="Extra Veggies">
+                            <div class="option-pill">
+                                <span class="option-name">Extra Veggies</span>
+                                <span class="option-price">+₹15</span>
+                            </div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="checkbox" name="addons" value="Fried Onions">
+                            <div class="option-pill">
+                                <span class="option-name">Fried Onions</span>
+                                <span class="option-price">+₹10</span>
+                            </div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="checkbox" name="addons" value="Extra Salt">
+                            <div class="option-pill">
+                                <span class="option-name">Extra Salt</span>
+                                <span class="option-price">Free</span>
+                            </div>
+                        </label>
+                        <label class="option-pill-label">
+                            <input type="checkbox" name="addons" value="Fried Chips">
+                            <div class="option-pill">
+                                <span class="option-name">Fried Chips</span>
+                                <span class="option-price">+₹15</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-group" id="opt-drink-addons" style="display: none;">
+                    <span class="option-title">Add-ons</span>
+                    <div class="option-grid">
+                        <label class="option-pill-label">
+                            <input type="checkbox" name="drink_addons" value="Strong Flavor">
+                            <div class="option-pill">
+                                <span class="option-name">Strong Flavor</span>
+                                <span class="option-price">+₹5</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <span class="option-title">Preparation Note</span>
+                    <textarea id="custom-note" rows="2"
+                        style="width: 100%; border: 2px solid #eee; border-radius: 0.75rem; padding: 0.75rem; font-family: inherit; resize: none;"
+                        placeholder="Any special requests?"></textarea>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="button" class="btn btn-secondary" onclick="closeCustomModal()"
+                        style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add to Cart</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </span>
+            <span>Home</span>
+        </a>
+        <a href="menu.html" class="nav-item active">
+            <span class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                    <path d="M7 2v20" />
+                    <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                </svg>
+            </span>
+            <span>Menu</span>
+        </a>
+        <a href="my-orders.html" class="nav-item">
+            <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg></span>
+            <span>Orders</span>
+        </a>
+    </nav>
+
+    <!-- Add Funds Modal -->
+    <div class="modal-overlay" id="add-funds-modal">
+        <div class="modal">
+            <h2 style="margin-bottom: 0.5rem; font-size: 1.5rem;">Add Funds</h2>
+            <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;">Enter amount to add via UPI</p>
+
+            <div class="form-group">
+                <label class="form-label" for="fund-amount">Amount (₹)</label>
+                <input type="number" id="fund-amount" class="form-input" placeholder="e.g. 500" min="1"
+                    oninput="updateQRCode()">
+            </div>
+
+            <!-- QR Code Section -->
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div
+                    style="background: #f8f9fa; padding: 1rem; border-radius: 0.5rem; display: inline-block; margin-bottom: 0.5rem;">
+                    <img id="payment-qr"
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=college-canteen@upi&pn=NexusCrave&cu=INR"
+                        alt="Payment QR" style="width: 150px; height: 150px; mix-blend-mode: multiply;">
+                </div>
+                <p style="font-weight: 600; color: #333; margin-bottom: 0.25rem;">Scan successfully via any UPI App</p>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">UPI ID: <span
+                        style="font-family: monospace; background: #eee; padding: 2px 6px; border-radius: 4px;">college-canteen@upi</span>
+                </p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button class="btn btn-primary" style="width: 100%;" onclick="window.processPayment()">
+                    Pay via UPI
+                </button>
+                <button class="btn btn-secondary" style="width: 100%;" onclick="window.closeAddFunds()">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import state from './SharedState.js';
+
+        // State for the cart (session only, passed via URL or localStorage for checkout)
+        // For simplicity, we'll store temporary cart in localStorage too so checkout can pick it up
+        let cart = JSON.parse(localStorage.getItem('nexus_temp_cart') || '[]');
+
+        function updateWalletUI() {
+            document.getElementById('wallet-balance').textContent = '₹' + state.getWalletBalance().toFixed(2);
+        }
+
+        let currentCategory = 'all';
+
+        function renderMenu(category = 'all', searchTerm = '') {
+            currentCategory = category; // keep track
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+
+            const menuItems = state.getMenu();
+
+            const filtered = menuItems.filter(item => {
+                let matchesCategory = category === 'all' || item.category === category;
+                if (category === 'offers') {
+                    matchesCategory = item.offerPrice && item.offerPrice < item.price;
+                }
+                const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-secondary);">
+                        <p>No items found.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const rating = state.getItemRating(item.id);
+                const ratingDisplay = rating ? `<span style="color: #ffc107; font-size: 0.8rem; margin-left: 0.5rem;">★ ${rating}</span>` : '';
+
+                const el = document.createElement('div');
+                el.className = 'card animate-pop';
+                el.style.padding = '1rem';
+                el.innerHTML = `
+                    <div style="position: relative;">
+                        <img src="${item.image}" alt="${item.name}" class="menu-item-img">
+                        <span style="position: absolute; bottom: 16px; right: 8px; background: rgba(0,0,0,0.6); color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem;">${item.prepTime}</span>
+                        ${item.offerPrice ? `<span style="position: absolute; top: 8px; left: 8px; background: var(--error-color); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold;">OFFER</span>` : ''}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <h3 style="font-size: 1rem; margin-bottom: 0.25rem;">${item.name}</h3>
+                        ${ratingDisplay}
+                    </div>
+                    <div class="flex justify-between items-center" style="margin-top: 0.5rem;">
+                        <span class="item-price">
+                            ${item.offerPrice ? `<span style="text-decoration: line-through; opacity: 0.6; margin-right: 4px; font-size: 0.9em;">₹${item.price.toFixed(2)}</span>₹${item.offerPrice.toFixed(2)}` : `₹${item.price.toFixed(2)}`}
+                        </span>
+                        <button class="add-btn" onclick="openCustomModal(${item.id})">+</button>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+
+            // Re-attach listeners because onclick string won't see imported module functions easily layout-wise
+            // Better to delegate or attach        // Customization Logic
+            const customModal = document.getElementById('custom-modal');
+            let currentItemToCustomize = null;
+
+            globalThis.openCustomModal = function (id) {
+                const menu = state.getMenu();
+                currentItemToCustomize = menu.find(i => i.id === id);
+
+                if (currentItemToCustomize) {
+                    document.getElementById('custom-item-name').innerText = currentItemToCustomize.name;
+                    const price = currentItemToCustomize.offerPrice || currentItemToCustomize.price;
+                    document.getElementById('custom-item-price').innerText = `₹${price.toFixed(2)}`;
+                    document.getElementById('custom-item-id').value = id;
+
+                    // Reset form
+                    document.getElementById('custom-form').reset();
+
+                    // Toggle Options based on Category
+                    const isDrink = currentItemToCustomize.category === 'drinks';
+                    document.getElementById('opt-food-spice').style.display = isDrink ? 'none' : 'block';
+                    document.getElementById('opt-food-addons').style.display = isDrink ? 'none' : 'block';
+                    document.getElementById('opt-drink-ice').style.display = isDrink ? 'block' : 'none';
+                    document.getElementById('opt-drink-sugar').style.display = isDrink ? 'block' : 'none';
+                    document.getElementById('opt-drink-addons').style.display = isDrink ? 'block' : 'none';
+
+                    customModal.classList.add('open');
+                }
+            };
+
+            globalThis.closeCustomModal = function () {
+                customModal.classList.remove('open');
+                currentItemToCustomize = null;
+            };
+
+            document.getElementById('custom-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!currentItemToCustomize) return;
+
+                const formData = new FormData(e.target);
+                const isDrink = currentItemToCustomize.category === 'drinks';
+
+                let customization = {};
+                let extraCost = 0;
+
+                if (isDrink) {
+                    customization.ice = formData.get('ice');
+                    customization.sugar = formData.get('sugar');
+                    customization.addons = formData.getAll('drink_addons'); // Capture drink add-ons
+
+                    if (customization.addons) {
+                        customization.addons.forEach(addon => {
+                            if (addon.includes('Strong Flavor')) extraCost += 5;
+                        });
+                    }
+                } else {
+                    customization.spice = formData.get('spice');
+                    customization.addons = formData.getAll('addons');
+
+                    if (customization.addons) {
+                        customization.addons.forEach(addon => {
+                            if (addon.includes('Extra Cheese')) extraCost += 20;
+                            if (addon.includes('Extra Veggies')) extraCost += 15;
+                            if (addon.includes('Fried Onions')) extraCost += 10;
+                            if (addon.includes('Fried Chips')) extraCost += 15;
+                            // Extra Salt is free
+                        });
+                    }
+                }
+                customization.note = document.getElementById('custom-note').value;
+                customization.extraCost = extraCost;
+
+                addToCart(currentItemToCustomize, customization);
+                closeCustomModal();
+            });
+
+            function addToCart(item, customization = null) {
+                const existingItemIndex = cart.findIndex(i => i.id === item.id && JSON.stringify(i.customization) === JSON.stringify(customization));
+
+                if (existingItemIndex > -1) {
+                    cart[existingItemIndex].quantity += 1;
+                } else {
+                    cart.push({ ...item, quantity: 1, customization });
+                }
+
+                updateCartUI();
+
+                // Visual feedback
+                const float = document.getElementById('cart-float');
+                float.classList.remove('show');
+                // trigger reflow
+                if (float.offsetHeight) { /* no-op */ }
+                float.classList.add('show');
+            }
+
+            function updateCartUI() {
+                const count = cart.length;
+                const total = cart.reduce((sum, item) => {
+                    const basePrice = item.offerPrice || item.price;
+                    const extra = item.customization ? item.customization.extraCost : 0;
+                    return sum + ((basePrice + extra) * item.quantity);
+                }, 0);
+
+                document.getElementById('cart-count').textContent = count;
+                document.getElementById('cart-total').textContent = '₹' + total.toFixed(2);
+                localStorage.setItem('nexus_temp_cart', JSON.stringify(cart));
+
+                const float = document.getElementById('cart-float');
+                if (count > 0) {
+                    float.classList.add('show');
+                } else {
+                    float.classList.remove('show');
+                }
+            }
+
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.category-pill').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
+                const btn = e.target.closest('.category-pill'); // Ensure we get the button if clicked on icon
+                btn.classList.add('active');
+
+                const searchVal = document.getElementById('search-input').value;
+                renderMenu(btn.dataset.category, searchVal);
+            });
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            renderMenu(currentCategory, e.target.value);
+        });
+
+        // Init
+        const urlParams = new URLSearchParams(globalThis.location.search);
+        const categoryParam = urlParams.get('category') || 'all';
+
+        // Emulate click on correct category
+        const targetBtn = document.querySelector(`.category-pill[data-category="${categoryParam}"]`) || document.querySelector('.category-pill[data-category="all"]');
+        // Mark active pill
+        document.querySelectorAll('.category-pill').forEach(pill => {
+            pill.classList.remove('active');
+            if (pill.dataset.category === categoryParam) pill.classList.add('active');
+        });
+
+        renderMenu(categoryParam);
+        updateWalletUI();
+        updateCartUI(); // Restore cart UI from localStorage if anyges from other tabs
+        // Listen for wallet changes from other tabs
+        globalThis.addEventListener('storage', (e) => {
+            if (e.key === 'nexus_wallet_balance') {
+                updateWalletUI();
+            }
+        });
+
+        // Wallet Modal Logic (Expose to window for onclick handlers)
+        globalThis.addFunds = function () {
+            document.getElementById('add-funds-modal').classList.add('show');
+            setTimeout(() => document.getElementById('fund-amount').focus(), 100);
+        }
+
+        globalThis.closeAddFunds = function () {
+            document.getElementById('add-funds-modal').classList.remove('show');
+            document.getElementById('fund-amount').value = '';
+        }
+
+        globalThis.updateQRCode = function () {
+            const amount = document.getElementById('fund-amount').value;
+            const upiId = 'college-canteen@upi';
+            const name = 'NexusCrave';
+            let data = `upi://pay?pa=${upiId}&pn=${name}&cu=INR`;
+
+            if (amount && amount > 0) {
+                data += `&am=${amount}`;
+            }
+
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(data)}`;
+            document.getElementById('payment-qr').src = qrUrl;
+        }
+
+
+
+        globalThis.processPayment = async function () {
+            const input = document.getElementById('fund-amount');
+            const amount = Number.parseFloat(input.value);
+
+            if (!amount || amount <= 0) {
+                alert("Please enter a valid amount");
+                return;
+            }
+
+            const btn = document.querySelector('#add-funds-modal .btn-primary');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Verifying...';
+
+            // Simulate delay
+            await new Promise(r => setTimeout(r, 1000));
+
+            try {
+                // Add balance
+                state.addBalance(amount);
+
+                // Update UI immediately
+                updateWalletUI();
+
+                alert(`Successfully added ₹${amount.toFixed(2)} to your wallet!`);
+
+                // Close and Reset
+                globalThis.closeAddFunds();
+                input.value = '';
+            } catch (e) {
+                alert("Error adding funds: " + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+    </script>
+</body>
+
+</html>

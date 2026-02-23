@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MNC University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            color: #333;
+        }
+
+        /* Profile Banner Area */
+        .profile-banner-container {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            background: white;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .profile-banner-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #c9351e, #ea580c);
+        }
+
+        .profile-user-info-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            box-sizing: border-box;
+        }
+
+        .profile-avatar-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: -100px;
+            left: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #c9351e;
+        }
+
+        .profile-avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-user-summary {
+            margin-left: 180px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .profile-user-summary h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-user-summary h1 i {
+            font-size: 1rem;
+            color: #0ea5e9;
+        }
+
+        .profile-user-summary p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .profile-user-summary .location-text {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* Content Sections */
+        .profile-main-content {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .info-section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+        }
+
+        .info-section-card h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 0 25px 0;
+            color: #1a1a1a;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 15px 10px;
+            font-size: 0.9rem;
+            align-items: center;
+        }
+
+        .info-label {
+            color: #777;
+            font-weight: 400;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 400;
+        }
+
+        .info-value a {
+            color: #0088cc;
+            text-decoration: underline;
+        }
+
+        /* Activity Log */
+        .activity-log-section {
+            margin-top: 10px;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 15px;
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .activity-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 15px;
+            width: 2px;
+            height: calc(100% - 15px);
+            background: #eee;
+        }
+
+        .activity-item:last-child::before {
+            display: none;
+        }
+
+        .activity-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+            border: 3px solid white;
+            box-shadow: 0 0 0 1px #eee;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .activity-content p {
+            margin: 5px 0 0 0;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-avatar-circle {
+                width: 100px;
+                height: 100px;
+                top: -50px;
+                left: 20px;
+            }
+
+            .profile-user-summary {
+                margin-left: 130px;
+            }
+
+            .profile-user-info-bar {
+                padding: 0 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .info-label {
+                margin-top: 15px;
+            }
+        }
+
+        /* Modal & Entry Card Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .entry-modal-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            color: #333;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .entry-modal-card {
+            transform: translateY(0);
+        }
+
+        .entry-modal-card h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #444;
+            letter-spacing: 0.3px;
+        }
+
+        .entry-modal-card input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: #f9fafb;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+            color: #333;
+            font-family: inherit;
+        }
+
+        .entry-modal-card input::placeholder {
+            color: #bbb;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .entry-modal-card input:focus {
+            border-color: #0ea5e9;
+            background: white;
+        }
+
+        .entry-disclaimer {
+            font-size: 0.85rem;
+            color: #777;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .entry-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-cancel {
+            background: none;
+            border: none;
+            color: #555;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 8px 12px;
+            font-size: 0.95rem;
+        }
+
+        .btn-save {
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-save:hover {
+            background: #0284c7;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+        }
+    </style>
+</head>
+
+<body class="events-page-body">
+
+    <!-- Navbar -->
+    <header class="events-navbar">
+        <div class="events-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>MNC<br><small>UNIVERSITY</small></span>
+        </div>
+
+        <nav class="events-nav-links">
+            <a href="index.html">Home</a>
+            <a href="events.html">Events</a>
+            <a href="#" id="nav-services">Services <i class="fa-solid fa-chevron-down"
+                    style="font-size: 0.7rem;"></i></a>
+        </nav>
+
+        <div class="events-nav-actions">
+            <i class="fa-solid fa-search action-icon" id="events-search-opener"></i>
+
+            <!-- Events Search Overlay -->
+            <div class="events-search-overlay" id="events-search-overlay">
+                <div class="events-search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="events-search-input" placeholder="Search events...">
+                    <i class="fa-solid fa-xmark close-search" id="close-events-search"></i>
+                </div>
+            </div>
+
+            <!-- Profile Dropdown -->
+            <div class="user-profile-dropdown" style="position: relative;">
+                <div class="user-avatar-circle" id="user-profile-btn" role="button" tabindex="0">HA</div>
+                <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+                    <div style="padding: 15px 20px; border-bottom: 1px solid #eee;">
+                        <strong id="dropdown-user-name">User</strong><br>
+                        <span id="dropdown-user-email" style="font-size: 0.8rem; color: #666;">student@mnc.edu</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="student-portal.html" class="dropdown-item">My Registrations</a>
+                    <a href="profile.html" class="dropdown-item active">Profile</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logout-btn" class="dropdown-item text-danger"><i
+                            class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Banner -->
+    <section class="profile-banner-container">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80"
+            alt="Mountains Banner" class="profile-banner-img">
+        <div class="profile-user-info-bar">
+            <div class="profile-avatar-circle" id="page-avatar-container" style="cursor: pointer; position: relative;"
+                onclick="document.getElementById('profile-img-input').click()">
+                HA
+                <div
+                    style="position: absolute; bottom: 5px; right: 5px; background: #0ea5e9; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; color: white; font-size: 0.8rem;">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+            </div>
+            <input type="file" id="profile-img-input" style="display: none;" accept="image/*">
+            <div class="profile-user-summary">
+                <h1 id="user-display-name">User Name <i class="fa-solid fa-circle-check"></i></h1>
+                <p id="user-display-role">Student</p>
+                <div class="location-text" id="user-display-location">Location, Country</div>
+            </div>
+            <div style="margin-left: auto; padding-right: 50px;">
+                <button class="btn-share" id="edit-profile-btn"
+                    style="background: white; color: #333; border: 1px solid #ddd; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Profile Content -->
+    <main class="profile-main-content">
+        <!-- Personal Info Card -->
+        <div class="info-section-card">
+            <h2>Personal Info</h2>
+            <div class="info-grid">
+                <div class="info-label">Full name:</div>
+                <div class="info-value" id="info-full-name">Full Name</div>
+
+                <div class="info-label">Organisation:</div>
+                <div class="info-value" id="info-organisation">MNC</div>
+
+                <div class="info-label">Joined:</div>
+                <div class="info-value" id="info-joined">Joined Date</div>
+
+                <div class="info-label">Mobile:</div>
+                <div class="info-value" id="info-mobile">Mobile Number</div>
+
+                <div class="info-label">Email:</div>
+                <div class="info-value" id="info-email">email@example.com</div>
+
+                <div class="info-label">GST:</div>
+                <div class="info-value" id="gst-display"><a href="#" id="gst-trigger">No GST Details found. Please Click
+                        to fill the Form</a></div>
+
+                <div class="info-label">PAN:</div>
+                <div class="info-value" id="pan-display"><a href="#" id="pan-trigger">No PAN Details found. Please Click
+                        to fill the Form</a></div>
+
+                <div class="info-label">Location:</div>
+                <div class="info-value" id="info-location">City, Country</div>
+
+                <div class="info-label">Elsewhere:</div>
+                <div class="info-value">-</div>
+            </div>
+        </div>
+
+        <!-- Activity Log Card -->
+        <div class="info-section-card activity-log-section">
+            <h2>Activity log</h2>
+            <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div class="activity-content">
+                    <h4>Account created</h4>
+                    <p id="activity-joined">Date joined</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Terms/Privacy Modal overlay -->
+    <div id="terms-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card" style="max-width: 600px;">
+            <div class="auth-container">
+                <div class="terms-scroll-area" id="terms-body"
+                    style="max-height: 500px; overflow-y: auto; padding-right: 15px; margin-top: 10px; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.6; text-align: left;">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Entry Modal -->
+    <div id="entry-modal" class="modal">
+        <div class="modal-content entry-modal-card">
+            <h3 id="entry-title">GST Number</h3>
+            <input type="text" id="entry-input" placeholder="ENTER YOUR GST NUMBER">
+            <p class="entry-disclaimer" id="entry-disclaimer">Your GST number will be securely encrypted before being
+                saved to ensure your privacy and security.</p>
+            <div class="entry-actions">
+                <button class="btn-cancel" id="entry-cancel-btn">Cancel</button>
+                <button class="btn-save" id="entry-save-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadProfile = () => {
+                const profileData = JSON.parse(localStorage.getItem('festPortal_userProfile'));
+
+                if (profileData) {
+                    const initials = profileData.fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+                    const avatarContainer = document.getElementById('page-avatar-container');
+                    if (profileData.avatar && profileData.avatar.startsWith('data:image')) {
+                        avatarContainer.innerHTML = `<img src="${profileData.avatar}" alt="${profileData.fullName}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                        <div style="position: absolute; bottom: 5px; right: 5px; background: #0ea5e9; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; color: white; font-size: 0.8rem;"><i class="fa-solid fa-camera"></i></div>`;
+                    } else {
+                        avatarContainer.innerHTML = `${initials} <div style="position: absolute; bottom: 5px; right: 5px; background: #0ea5e9; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; color: white; font-size: 0.8rem;"><i class="fa-solid fa-camera"></i></div> `;
+                    }
+
+                    document.getElementById('user-display-name').innerHTML = `${profileData.fullName} <i class="fa-solid fa-circle-check"></i>`;
+                    document.getElementById('user-display-role').textContent = profileData.designation.charAt(0).toUpperCase() + profileData.designation.slice(1);
+                    document.getElementById('user-display-location').textContent = `${profileData.city}, ${profileData.country}`;
+
+                    document.getElementById('info-full-name').textContent = profileData.fullName;
+                    document.getElementById('info-organisation').textContent = profileData.organisation;
+                    document.getElementById('info-mobile').textContent = profileData.mobile;
+                    document.getElementById('info-email').textContent = profileData.email;
+                    document.getElementById('info-location').textContent = `${profileData.city}, ${profileData.country}`;
+
+                    const joinedDate = new Date(profileData.joinedDate);
+                    const now = new Date();
+                    const diffMs = now - joinedDate;
+                    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+
+                    let joinedText = 'Just now';
+                    if (diffHours > 0) joinedText = `${diffHours} hours ago`;
+                    else {
+                        const diffMins = Math.floor(diffMs / (1000 * 60));
+                        if (diffMins > 0) joinedText = `${diffMins} minutes ago`;
+                    }
+
+                    document.getElementById('info-joined').textContent = joinedText;
+                    document.getElementById('activity-joined').textContent = joinedText;
+                }
+            };
+
+            loadProfile();
+
+            // Image Upload Logic
+            const imgInput = document.getElementById('profile-img-input');
+            imgInput.addEventListener('change', function () {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const profileData = JSON.parse(localStorage.getItem('festPortal_userProfile')) || {};
+                        profileData.avatar = e.target.result;
+                        localStorage.setItem('festPortal_userProfile', JSON.stringify(profileData));
+                        loadProfile();
+                        if (globalThis.syncPortalUI) globalThis.syncPortalUI();
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Edit Button Logic
+            document.getElementById('edit-profile-btn').addEventListener('click', () => {
+                globalThis.location.href = 'profile-setup.html?edit=true';
+            });
+
+            // Entry Modal Logic
+            const entryModal = document.getElementById('entry-modal');
+            const entryTitle = document.getElementById('entry-title');
+            const entryInput = document.getElementById('entry-input');
+            const entryDisclaimer = document.getElementById('entry-disclaimer');
+            const cancelEntryBtn = document.getElementById('entry-cancel-btn');
+            const saveEntryBtn = document.getElementById('entry-save-btn');
+            let currentEntryType = ''; // 'gst' or 'pan'
+
+            const openEntryModal = (type) => {
+                currentEntryType = type;
+                const profileData = JSON.parse(localStorage.getItem('festPortal_userProfile')) || {};
+
+                if (type === 'gst') {
+                    entryTitle.textContent = 'GST Number';
+                    entryInput.placeholder = 'ENTER YOUR GST NUMBER';
+                    entryInput.value = profileData.gst || '';
+                    entryDisclaimer.textContent = 'Your GST number will be securely encrypted before being saved to ensure your privacy and security.';
+                } else {
+                    entryTitle.textContent = 'PAN Number';
+                    entryInput.placeholder = 'ENTER YOUR PAN NUMBER';
+                    entryInput.value = profileData.pan || '';
+                    entryDisclaimer.textContent = 'Your PAN number will be securely encrypted before being saved to ensure your privacy and security.';
+                }
+
+                entryModal.classList.add('active');
+                setTimeout(() => entryInput.focus(), 100);
+            };
+
+            const closeEntryModal = () => {
+                entryModal.classList.remove('active');
+            };
+
+            const saveEntry = () => {
+                const val = entryInput.value.trim();
+                const profileData = JSON.parse(localStorage.getItem('festPortal_userProfile')) || {};
+
+                if (currentEntryType === 'gst') {
+                    profileData.gst = val;
+                } else {
+                    profileData.pan = val;
+                }
+
+                localStorage.setItem('festPortal_userProfile', JSON.stringify(profileData));
+
+                // Update UI immediately
+                const displayEl = document.getElementById(`${currentEntryType}-display`);
+                if (val) {
+                    displayEl.innerHTML = `<span style="font-weight: 500;">${val}</span> <a href="#" style="font-size: 0.75rem; margin-top: 2px; display: block;" class="entry-edit-link" data-type="${currentEntryType}">Edit</a>`;
+                } else {
+                    displayEl.innerHTML = `<a href="#" class="entry-fill-link" data-type="${currentEntryType}">No ${currentEntryType.toUpperCase()} Details found. Please Click to fill the Form</a>`;
+                }
+
+                closeEntryModal();
+                if (typeof showToast === 'function') showToast('Details saved successfully!', 'success');
+            };
+
+            // Event Listeners for Entry
+            document.body.addEventListener('click', (e) => {
+                if (e.target.id === 'gst-trigger' || e.target.id === 'pan-trigger' || e.target.classList.contains('entry-edit-link') || e.target.classList.contains('entry-fill-link')) {
+                    e.preventDefault();
+                    const type = e.target.id ? e.target.id.split('-')[0] : e.target.dataset.type;
+                    openEntryModal(type);
+                }
+
+                if (e.target === entryModal) {
+                    closeEntryModal();
+                }
+            });
+
+            cancelEntryBtn.addEventListener('click', closeEntryModal);
+            saveEntryBtn.addEventListener('click', saveEntry);
+
+            entryInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') saveEntry();
+            });
+
+            // Initial UI check for GST/PAN
+            const initEntryUI = () => {
+                const profileData = JSON.parse(localStorage.getItem('festPortal_userProfile'));
+                if (profileData) {
+                    if (profileData.gst) {
+                        document.getElementById('gst-display').innerHTML = `<span style="font-weight: 500;">${profileData.gst}</span> <a href="#" style="font-size: 0.75rem; margin-top: 2px; display: block;" class="entry-edit-link" data-type="gst">Edit</a>`;
+                    }
+                    if (profileData.pan) {
+                        document.getElementById('pan-display').innerHTML = `<span style="font-weight: 500;">${profileData.pan}</span> <a href="#" style="font-size: 0.75rem; margin-top: 2px; display: block;" class="entry-edit-link" data-type="pan">Edit</a>`;
+                    }
+                }
+            };
+            initEntryUI();
+        });
+    </script>
+</body>
+
+</html>

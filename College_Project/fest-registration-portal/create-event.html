@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Event | MNC Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="profile-page-bg">
+        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80"
+            alt="MNC Campus Background" class="campus-profile-bg">
+    </div>
+
+    <!-- Main App Container -->
+    <div class="profile-setup-container" style="max-width: 800px;">
+        <div class="profile-card" style="padding: 40px;">
+            <div class="profile-header" style="text-align: left; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h2>🚀<br>Launch New Event</h2>
+                        <p style="color: #666;">Fill in the details to announce a new fest or workshop</p>
+                    </div>
+                    <button class="btn" style="background: rgba(0,0,0,0.05); color: #333; padding: 10px 20px;"
+                        onclick="globalThis.location.href='admin-dashboard.html'">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+
+            <form id="create-event-form" class="profile-form" novalidate>
+                <div class="profile-form-group">
+                    <label for="event-title">Event Title *</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <input type="text" id="event-title" placeholder="e.g. Annual Tech Symposium 2026" required>
+                    </div>
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="profile-form-group">
+                        <label for="event-category">Category *</label>
+                        <select id="event-category" required>
+                            <option value="" disabled selected>Select Category</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Literary">Literary</option>
+                            <option value="Arts">Arts</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Hackathon">Hackathon</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="profile-form-group">
+                        <label for="event-seats">Maximum Seats *</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-users"></i>
+                            <input type="number" id="event-seats" placeholder="e.g. 100" min="1" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="profile-form-group">
+                        <label for="event-date">Start Date *</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-calendar-alt"></i>
+                            <input type="date" id="event-date" required>
+                        </div>
+                    </div>
+                    <div class="profile-form-group">
+                        <label for="event-end-date">End Date *</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <input type="date" id="event-end-date" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="profile-form-group">
+                        <label for="event-time">Event Time *</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-clock"></i>
+                            <input type="time" id="event-time" required>
+                        </div>
+                    </div>
+                    <div class="profile-form-group">
+                        <label for="event-location">Location *</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="event-location" placeholder="e.g. Auditorium" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="event-description">Event Description *</label>
+                    <textarea id="event-description" placeholder="Describe the event goals, schedule, and highlights..."
+                        style="width: 100%; padding: 15px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); font-family: inherit; min-height: 120px;"
+                        required></textarea>
+                </div>
+
+                <div class="profile-form-group" style="margin-bottom: 25px;">
+                    <span style="margin-bottom: 15px; display: block; font-weight: 600; color: #333;">Registration
+                        Amounts (₹) *</span>
+                    <div class="amount-grid"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: rgba(0,0,0,0.02); padding: 20px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05);">
+                        <div class="profile-form-group" style="margin-bottom: 0;">
+                            <label for="amount-student" style="font-size: 0.8rem; opacity: 0.8;">Student Amount</label>
+                            <div class="input-with-icon" style="margin-bottom: 0;">
+                                <i class="fa-solid fa-user-graduate"></i>
+                                <input type="number" id="amount-student" placeholder="e.g. 200" min="0" required>
+                            </div>
+                        </div>
+                        <div class="profile-form-group" style="margin-bottom: 0;">
+                            <label for="amount-faculty" style="font-size: 0.8rem; opacity: 0.8;">Faculty Amount</label>
+                            <div class="input-with-icon" style="margin-bottom: 0;">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                                <input type="number" id="amount-faculty" placeholder="e.g. 500" min="0" required>
+                            </div>
+                        </div>
+                        <div class="profile-form-group" style="margin-bottom: 0;">
+                            <label for="amount-external" style="font-size: 0.8rem; opacity: 0.8;">External
+                                Delegate</label>
+                            <div class="input-with-icon" style="margin-bottom: 0;">
+                                <i class="fa-solid fa-user-plus"></i>
+                                <input type="number" id="amount-external" placeholder="e.g. 1000" min="0" required>
+                            </div>
+                        </div>
+                        <div class="profile-form-group" style="margin-bottom: 0;">
+                            <label for="amount-sponsor" style="font-size: 0.8rem; opacity: 0.8;">Sponsor Amount</label>
+                            <div class="input-with-icon" style="margin-bottom: 0;">
+                                <i class="fa-solid fa-handshake"></i>
+                                <input type="number" id="amount-sponsor" placeholder="e.g. 5000" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="event-image">Banner Image URL (Optional)</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-image"></i>
+                        <input type="url" id="event-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                </div>
+
+                <div id="validation-msg"
+                    style="display: none; color: #dc2626; background: #fee2e2; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: 500; border: 1px solid #fecaca;">
+                    <i class="fa-solid fa-circle-exclamation"></i> fill all details above to publish the event
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="publish-btn"
+                    style="margin-top: 20px; width: 100%; padding: 18px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(255, 140, 50, 0.3);">
+                    <i class="fa-solid fa-plus-circle"></i> Create & Publish Event
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

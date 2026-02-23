@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus-Crave | Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <script>
+        // Auth Guard
+        if (localStorage.getItem('nexus_user_token') === null) {
+            globalThis.location.href = 'login.html';
+        }
+    </script>
+
+    <div class="container">
+        <header class="flex items-center gap-3" style="margin-bottom: 2rem;">
+            <a href="index.html" style="color: var(--text-color);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </a>
+            <h1>Edit Profile</h1>
+        </header>
+
+        <div class="card animate-pop">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <!-- Profile Image Container -->
+                <div style="position: relative; width: 100px; height: 100px; margin: 0 auto 1rem;">
+                    <div id="profile-preview" onclick="document.getElementById('p-file').click()" role="button"
+                        tabindex="0" onkeydown="if(event.key==='Enter') document.getElementById('p-file').click()"
+                        style="width: 100px; height: 100px; background: #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; border: 3px solid white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none"
+                            stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <!-- Camera Icon Overlay -->
+                    <div onclick="document.getElementById('p-file').click()" role="button" tabindex="0"
+                        onkeydown="if(event.key==='Enter') document.getElementById('p-file').click()"
+                        style="position: absolute; bottom: 0; right: 0; background: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid white;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                            </path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <input type="file" id="p-file" accept="image/*" style="display: none;">
+
+                <h2 id="display-name" style="font-size: 1.2rem;">Student</h2>
+            </div>
+
+            <form id="profile-form">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label for="p-name" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Full
+                        Name</label>
+                    <input type="text" id="p-name" class="input-field"
+                        style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label for="p-email" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email
+                        Address</label>
+                    <input type="email" id="p-email" class="input-field"
+                        style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label for="p-phone" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Phone
+                        Number</label>
+                    <input type="tel" id="p-phone" class="input-field"
+                        style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;"
+                        placeholder="+91 98765 43210">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import state from './SharedState.js';
+
+        const form = document.getElementById('profile-form');
+        const nameInput = document.getElementById('p-name');
+        const emailInput = document.getElementById('p-email');
+        const phoneInput = document.getElementById('p-phone');
+        const displayName = document.getElementById('display-name');
+        const profileImg = document.getElementById('profile-preview');
+        const fileInput = document.getElementById('p-file');
+
+        // Current profile state
+        let currentAvatar = null;
+
+        // Load data
+        function loadProfile() {
+            const profile = state.getUserProfile();
+            nameInput.value = profile.name;
+            emailInput.value = profile.email;
+            phoneInput.value = profile.phone || '';
+            displayName.textContent = profile.name;
+
+            if (profile.avatar) {
+                currentAvatar = profile.avatar;
+                profileImg.innerHTML = `<img src="${profile.avatar}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+            }
+        }
+
+        loadProfile();
+
+        // Image handling
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = new Image();
+                img.onload = function () {
+                    // Resize to max 200x200
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    const maxSize = 200;
+
+                    if (width > height) {
+                        if (width > maxSize) {
+                            height *= maxSize / width;
+                            width = maxSize;
+                        }
+                    } else if (height > maxSize) {
+                        width *= maxSize / height;
+                        height = maxSize;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Convert to Base64
+                    currentAvatar = canvas.toDataURL('image/jpeg', 0.8);
+
+                    // Preview
+                    profileImg.innerHTML = `<img src="${currentAvatar}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const updated = {
+                name: nameInput.value,
+                email: emailInput.value,
+                phone: phoneInput.value,
+                avatar: currentAvatar
+            };
+
+            state.updateUserProfile(updated);
+            alert('Profile Updated Successfully!');
+            loadProfile();
+        });
+    </script>
+</body>
+
+</html>

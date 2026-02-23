@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus-Crave | Rate Item</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .star-btn {
+            font-size: 2.5rem;
+            background: none;
+            border: none;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star-btn.active {
+            color: #ffc107;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        if (!localStorage.getItem('nexus_user_token')) {
+            globalThis.location.href = 'login.html';
+        }
+    </script>
+    <div class="container" style="max-width: 600px; padding-top: 2rem;">
+        <header class="flex items-center gap-3" style="margin-bottom: 2rem;">
+            <a href="javascript:history.back()" class="btn-icon" style="background: none; padding: 0;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </a>
+            <h1>Write a Review</h1>
+        </header>
+
+        <div class="card">
+            <h2 id="item-name-display" style="margin-bottom: 0.5rem; color: var(--primary-color);">Item Name</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">How was your food?</p>
+
+            <form id="review-form">
+                <input type="hidden" id="review-item-id">
+
+                <div class="flex justify-center gap-2" style="margin-bottom: 2rem;">
+                    <button type="button" class="star-btn" data-rating="1">★</button>
+                    <button type="button" class="star-btn" data-rating="2">★</button>
+                    <button type="button" class="star-btn" data-rating="3">★</button>
+                    <button type="button" class="star-btn" data-rating="4">★</button>
+                    <button type="button" class="star-btn" data-rating="5">★</button>
+                </div>
+                <input type="hidden" id="review-rating" value="0">
+
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Your Comments</label>
+                    <textarea id="review-text" rows="5" class="form-input"
+                        style="width: 100%; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; font-family: inherit;"
+                        placeholder="Tell us what you liked..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; padding: 1rem; font-size: 1.1rem;">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        style="position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(100px); background: #333; color: white; padding: 0.75rem 1.5rem; border-radius: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.3s; z-index: 2000; white-space: nowrap;">
+        Notification Message
+    </div>
+    <style>
+        .toast.show {
+            transform: translateX(-50%) translateY(0) !important;
+        }
+    </style>
+
+    <script type="module">
+        import state from './SharedState.js';
+
+        // Parse URL params
+        const params = new URLSearchParams(window.location.search);
+        const itemId = params.get('itemId');
+        const orderId = params.get('orderId'); // Capture orderId
+        const itemName = params.get('itemName') || 'Item';
+
+        if (!itemId) {
+            alert('Invalid Item');
+            window.location.href = 'my-orders.html';
+        }
+
+        document.getElementById('item-name-display').textContent = decodeURIComponent(itemName);
+        document.getElementById('review-item-id').value = itemId;
+
+        // Star rating
+        document.querySelectorAll('.star-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const rating = Number.parseInt(e.target.dataset.rating);
+                document.getElementById('review-rating').value = rating;
+                document.querySelectorAll('.star-btn').forEach(b => {
+                    b.classList.toggle('active', Number.parseInt(b.dataset.rating) <= rating);
+                });
+            });
+        });
+
+        // Submit
+        document.getElementById('review-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rating = Number.parseInt(document.getElementById('review-rating').value);
+            const text = document.getElementById('review-text').value;
+
+            if (rating === 0) {
+                showToast("Please select a star rating!");
+                return;
+            }
+
+            // Save orderId in the review object
+            state.addReview({ itemId, orderId, rating, text, userName: 'Student' });
+            showToast("Review Submitted Successfully!");
+
+            setTimeout(() => {
+                // Go back to history or orders
+                if (document.referrer.includes('order-history')) {
+                    window.location.href = 'order-history.html';
+                } else {
+                    window.location.href = 'my-orders.html';
+                }
+            }, 1500);
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

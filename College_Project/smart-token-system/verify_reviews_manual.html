@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Admin Reviews Logic</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        .test-case {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .pass {
+            background-color: #dff0d8;
+            border-color: #d6e9c6;
+            color: #3c763d;
+        }
+
+        .fail {
+            background-color: #f2dede;
+            border-color: #ebccd1;
+            color: #a94442;
+        }
+
+        h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Admin Reviews Logic Verification</h1>
+    <div id="results"></div>
+
+    <script type="module">
+        // Mock State Class
+        class MockState {
+            constructor() {
+                this.reviews = [];
+                this.orders = [];
+            }
+
+            getReviews(itemId) {
+                if (itemId) {
+                    return this.reviews.filter(r => String(r.itemId) === String(itemId));
+                }
+                return this.reviews;
+            }
+
+            addReview(review) {
+                this.reviews.push(review);
+            }
+        }
+
+        const state = new MockState();
+        const resultsContainer = document.getElementById('results');
+
+        function runTest(name, order, expectedReviewText) {
+            const div = document.createElement('div');
+            div.className = 'test-case';
+
+            let output = `<h3>${name}</h3>`;
+            let passed = false;
+
+            // Logic from admin-history.html
+            const orderHtml = order.items.map(item => {
+                const reviews = state.getReviews(item.id);
+
+                // improved matching logic
+                let specificReview = reviews.find(r => r.orderId === order.id);
+
+                if (!specificReview) {
+                    specificReview = reviews.find(r => !r.orderId && r.itemId === item.id);
+                }
+
+                let reviewHtml = '';
+                if (specificReview) {
+                    reviewHtml = specificReview.text; // Just capture text for verification
+                }
+                return reviewHtml;
+            }).join('');
+
+            if (orderHtml.includes(expectedReviewText)) {
+                passed = true;
+                output += `<p><strong>Passed:</strong> Found expected review text "${expectedReviewText}"</p>`;
+                div.classList.add('pass');
+            } else if (expectedReviewText === '' && orderHtml === '') {
+                passed = true;
+                output += `<p><strong>Passed:</strong> Correctly found no review</p>`;
+                div.classList.add('pass');
+            } else {
+                output += `<p><strong>Failed:</strong> Expected "${expectedReviewText}", got "${orderHtml}"</p>`;
+                div.classList.add('fail');
+            }
+
+            div.innerHTML = output;
+            resultsContainer.appendChild(div);
+            return passed;
+        }
+
+        // Setup Data
+        // 1. Exact Match Order
+        const order1 = { id: 'ord1', items: [{ id: 'item1', name: 'Burger', qty: 1 }] };
+        state.addReview({ id: 'rev1', itemId: 'item1', orderId: 'ord1', rating: 5, text: 'Exact Match Review' });
+
+        // 2. Legacy Match (No orderId in review, match by itemId)
+        const order2 = { id: 'ord2', items: [{ id: 'item2', name: 'Pizza', qty: 1 }] };
+        state.addReview({ id: 'rev2', itemId: 'item2', rating: 4, text: 'Legacy Review' }); // No orderId
+
+        // 3. No Match
+        const order3 = { id: 'ord3', items: [{ id: 'item3', name: 'Soda', qty: 1 }] };
+        // No review for item3
+
+        // Run Tests
+        const t1 = runTest('Test 1: Exact Order ID Match', order1, 'Exact Match Review');
+        const t2 = runTest('Test 2: Legacy Item ID Match (Fallback)', order2, 'Legacy Review');
+        const t3 = runTest('Test 3: No Review', order3, '');
+
+        if (t1 && t2 && t3) {
+            const success = document.createElement('h2');
+            success.style.color = 'green';
+            success.textContent = 'All Tests Passed!';
+            document.body.appendChild(success);
+        }
+    </script>
+</body>
+
+</html>

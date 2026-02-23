@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus-Crave | Checkout</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script>
+        // Auth Guard
+        if (!localStorage.getItem('nexus_user_token')) {
+            globalThis.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+
+        .show {
+            display: flex !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" style="max-width: 600px;">
+        <header class="flex items-center gap-4" style="margin-bottom: 2rem;">
+            <a href="menu.html" style="font-size: 1.5rem;">←</a>
+            <h1>Checkout</h1>
+        </header>
+
+        <div class="card" style="margin-bottom: 2rem;">
+            <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Order Summary</h2>
+            <div id="order-items">
+                <!-- Items injected here -->
+            </div>
+            <div style="border-top: 1px solid #eee; margin-top: 1rem; padding-top: 1rem;"
+                class="flex justify-between items-center">
+                <span style="font-weight: 600;">Total</span>
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);"
+                    id="total-amount">₹0.00</span>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem;">
+            <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Payment Method</h2>
+            <div class="flex justify-between items-center"
+                style="padding: 1rem; background: #f9f9f9; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                <div class="flex items-center gap-4">
+                    <span style="font-size: 1.5rem;">💳</span>
+                    <div>
+                        <div style="font-weight: 600;">Student Wallet</div>
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">Balance: <span
+                                id="wallet-balance">...</span></div>
+                    </div>
+                </div>
+                <!-- Status icon -->
+                <div id="balance-status"></div>
+            </div>
+
+            <!-- Coupon Section -->
+            <div style="padding: 1rem; border: 1px dashed #ddd; border-radius: var(--radius-md);">
+                <div style="font-weight: 600; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>🎟️</span> Apply Coupon
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="coupon-input" placeholder="Enter Code" class="form-input"
+                        style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px;">
+                    <button id="apply-coupon-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Apply</button>
+                    <button id="remove-coupon-btn" class="btn"
+                        style="padding: 0.5rem; display: none; color: var(--error-color);">✖</button>
+                </div>
+                <div id="coupon-msg" style="font-size: 0.85rem; margin-top: 0.5rem; display: none;"></div>
+            </div>
+
+            <div id="error-msg"
+                style="color: var(--error-color); font-size: 0.875rem; margin-top: 0.5rem; display: none;">
+                Insufficient funds. Please top up your wallet.
+            </div>
+        </div>
+
+        <button id="pay-btn" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;" disabled>
+            Confirm Payment
+        </button>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="glass-panel"
+        style="position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 1000;">
+        <div class="card animate-pop" style="text-align: center; max-width: 300px;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+            <h2 style="margin-bottom: 0.5rem;">Order Placed!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Your digital token is ready.</p>
+            <div style="background: #f0f0f0; padding: 1rem; border-radius: var(--radius-md); font-family: monospace; font-size: 1.5rem; letter-spacing: 4px; font-weight: 700; margin-bottom: 1.5rem;"
+                id="token-display">
+                ----
+            </div>
+            <a href="my-orders.html" class="btn btn-primary" style="width: 100%;">Track Order</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import state from './SharedState.js';
+
+        // Make cart global for removal logic
+        let cart = [];
+        let appliedCoupon = null; // Store applied coupon
+
+        try {
+            cart = JSON.parse(localStorage.getItem('nexus_temp_cart') || '[]');
+            if (!Array.isArray(cart)) cart = [];
+        } catch (e) {
+            console.error('Error parsing cart', e);
+            cart = [];
+        }
+
+        // RE-DEFINE TOTAL CALCULATION AS FUNCTION for updates
+        function calculateTotal() {
+            let total = cart.reduce((sum, item) => {
+                const baseHelper = item.offerPrice || item.price;
+                const extra = item.customization ? item.customization.extraCost : 0;
+                return sum + ((baseHelper + extra) * item.quantity);
+            }, 0);
+
+            if (appliedCoupon) {
+                if (appliedCoupon.type === 'percent') {
+                    const discount = (total * appliedCoupon.value) / 100;
+                    total -= discount;
+                } else if (appliedCoupon.type === 'flat') {
+                    total -= appliedCoupon.value;
+                }
+                if (total < 0) total = 0;
+            }
+            return total;
+        }
+
+        const balance = state.getWalletBalance();
+        const payBtn = document.getElementById('pay-btn');
+        const errorMsg = document.getElementById('error-msg');
+        const balanceStatus = document.getElementById('balance-status');
+        const couponInput = document.getElementById('coupon-input');
+        const applyBtn = document.getElementById('apply-coupon-btn');
+        const removeCouponBtn = document.getElementById('remove-coupon-btn');
+        const couponMsg = document.getElementById('coupon-msg');
+
+        function init() {
+            renderCart();
+            // Listen for balance updates
+            state.listenForUpdates((key) => {
+                if (key === 'nexus_wallet_balance') {
+                    document.getElementById('wallet-balance').textContent = '₹' + state.getWalletBalance().toFixed(2);
+                }
+            });
+            // Initial set
+            document.getElementById('wallet-balance').textContent = '₹' + state.getWalletBalance().toFixed(2);
+        }
+
+        function renderCart() {
+            const itemsContainer = document.getElementById('order-items');
+            itemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 2rem 0;">
+                        <span style="font-size: 2rem;">🛒</span>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Your cart is empty.</p>
+                        <a href="menu.html" class="btn btn-secondary" style="margin-top: 1rem; display: inline-block;">Go to Menu</a>
+                    </div>
+                `;
+                document.getElementById('total-amount').textContent = '₹0.00';
+                payBtn.disabled = true;
+                return;
+            }
+
+            // Iterate through valid cart items (we'll use index for removal to be simple)
+            cart.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = 'card';
+                el.style.marginBottom = '1rem';
+                el.style.padding = '1rem';
+                el.style.position = 'relative';
+
+                let offerBadge = '';
+                if (item.offerPrice) {
+                    offerBadge = `<span style="background: var(--error-color); color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; margin-left: 0.5rem; vertical-align: middle;">OFFER</span>`;
+                }
+
+                // Dynamic Customization Display
+                let customizationDisplay = '';
+                if (item.customization) {
+                    const c = item.customization;
+                    let details = [];
+                    if (c.spice) details.push(`<span>🌶️ ${c.spice}</span>`);
+                    if (c.ice) details.push(`<span>❄️ ${c.ice}</span>`);
+                    if (c.sugar) details.push(`<span>🍬 ${c.sugar}</span>`);
+                    if (c.addons && c.addons.length > 0) details.push(`<span>+ ${c.addons.join(', ')}</span>`);
+                    if (c.note) details.push(`<span>📝 "${c.note}"</span>`);
+
+                    if (details.length > 0) {
+                        customizationDisplay = `<div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">${details.join('<br> ')}</div>`;
+                    }
+                }
+
+                const extraCost = item.customization?.extraCost || 0;
+                const unitPrice = (item.offerPrice || item.price) + extraCost;
+                const totalPrice = unitPrice * item.quantity;
+
+                el.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem;">
+                                ${item.name}
+                                ${offerBadge}
+                            </h3>
+                            ${customizationDisplay}
+                            <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+                                ₹${unitPrice.toFixed(2)} x ${item.quantity}
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                             <span style="font-weight: 700; font-size: 1.1rem; color: var(--primary-color);">₹${totalPrice.toFixed(2)}</span>
+                             <button class="btn-remove" onclick="removeItem(${index})" title="Remove Item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                             </button>
+                        </div>
+                    </div>
+                `;
+                itemsContainer.appendChild(el);
+            });
+
+            const total = calculateTotal();
+            const totalEl = document.getElementById('total-amount');
+
+            if (appliedCoupon) {
+                // Calculate original total for visual comparison
+                const originalTotal = cart.reduce((sum, item) => {
+                    const baseHelper = item.offerPrice || item.price;
+                    const extra = item.customization ? item.customization.extraCost : 0;
+                    return sum + ((baseHelper + extra) * item.quantity);
+                }, 0);
+
+                totalEl.innerHTML = `<span style="text-decoration: line-through; color: #999; font-size: 1rem; margin-right: 0.5rem;">₹${originalTotal.toFixed(2)}</span> ₹${total.toFixed(2)}`;
+            } else {
+                totalEl.textContent = '₹' + total.toFixed(2);
+            }
+
+            document.getElementById('wallet-balance').textContent = '₹' + balance.toFixed(2);
+
+            // Validation logic
+            const currentTotal = calculateTotal();
+            if (balance >= currentTotal && currentTotal > 0) {
+                payBtn.disabled = false;
+                errorMsg.style.display = 'none';
+                balanceStatus.innerHTML = '<span style="color: var(--success-color);">✔</span>';
+            } else {
+                payBtn.disabled = true;
+                if (currentTotal > 0) {
+                    errorMsg.style.display = 'block';
+                    balanceStatus.innerHTML = '<span style="color: var(--error-color);">✖</span>';
+                } else { // Cart is empty
+                    errorMsg.style.display = 'none';
+                    balanceStatus.innerHTML = '';
+                    // Disable coupon usage if empty
+                    couponInput.disabled = true;
+                    applyBtn.disabled = true;
+                }
+            }
+        }
+
+        globalThis.removeItem = function (index) {
+            if (confirm('Remove this item from cart?')) {
+                cart.splice(index, 1);
+                localStorage.setItem('nexus_temp_cart', JSON.stringify(cart));
+                // Re-validate coupon in case removing item makes it invalid (min order)
+                if (appliedCoupon) {
+                    const total = cart.reduce((sum, item) => sum + ((item.offerPrice || item.price) + (item.customization?.extraCost || 0)) * item.quantity, 0);
+                    if (total < appliedCoupon.minOrder) {
+                        removeCoupon();
+                        alert(`Coupon removed: Minimum order value of ₹${appliedCoupon.minOrder} no longer met.`);
+                    }
+                }
+                renderCart();
+            }
+        }
+
+        applyBtn.addEventListener('click', () => {
+            const code = couponInput.value.trim();
+            if (!code) return;
+
+            const result = state.validateCoupon(code);
+            if (result.valid) {
+                const subtotal = cart.reduce((sum, item) => sum + ((item.offerPrice || item.price) + (item.customization?.extraCost || 0)) * item.quantity, 0);
+
+                if (subtotal < result.minOrder) {
+                    showCouponMsg(`Minimum order of ₹${result.minOrder} required`, 'error');
+                    return;
+                }
+
+                appliedCoupon = result;
+                // Update UI
+                showCouponMsg(`Coupon ${code.toUpperCase()} Applied!`, 'success');
+                couponInput.disabled = true;
+                applyBtn.style.display = 'none';
+                removeCouponBtn.style.display = 'block';
+                renderCart();
+            } else {
+                showCouponMsg(result.message, 'error');
+            }
+        });
+
+        removeCouponBtn.addEventListener('click', removeCoupon);
+
+        function removeCoupon() {
+            appliedCoupon = null;
+            couponInput.value = '';
+            couponInput.disabled = false;
+            applyBtn.style.display = 'inline-block';
+            removeCouponBtn.style.display = 'none';
+            couponMsg.style.display = 'none';
+            renderCart();
+        }
+
+        function showCouponMsg(msg, type) {
+            couponMsg.textContent = msg;
+            couponMsg.style.color = type === 'success' ? 'var(--success-color)' : 'var(--error-color)';
+            couponMsg.style.display = 'block';
+        }
+
+        payBtn.addEventListener('click', async () => {
+            payBtn.disabled = true;
+            payBtn.textContent = 'Processing...';
+
+            // Simulate network delay
+            await new Promise(r => setTimeout(r, 100));
+
+            try {
+                // Calculate total again to be safe
+                const currentTotal = calculateTotal();
+                const order = state.placeOrder(cart, currentTotal);
+
+                // Clear temp cart
+                localStorage.removeItem('nexus_temp_cart');
+                cart = []; // Clear local ref
+
+                document.getElementById('success-modal').innerHTML = `
+                    <div class="modal">
+                        <div style="text-align: center;">
+                            <div style="width: 60px; height: 60px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #2e7d32;"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <h2 style="margin-bottom: 0.5rem;">Order Placed Successfully!</h2>
+                            <p style="color: var(--text-secondary); margin-bottom: 1rem;">We are preparing your order.</p>
+                            <p style="font-weight: 700; font-size: 1.2rem; color: var(--primary-color); margin-bottom: 1.5rem;">Token #${order.tokenId}</p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="window.location.href='my-orders.html'">Track Order</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('success-modal').classList.add('show');
+            } catch (e) {
+                alert(e.message);
+                payBtn.disabled = false;
+                payBtn.textContent = 'Confirm Payment';
+            }
+        });
+
+        init();
+    </script>
+</body>
+
+</html>

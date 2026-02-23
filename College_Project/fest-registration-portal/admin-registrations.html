@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Registrations | Admin Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Shared premium styles from dashboard */
+        .admin-header {
+            background: rgba(10, 14, 39, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .registrations-layout {
+            max-width: 1400px;
+            margin: 40px auto;
+            width: 90%;
+            padding-bottom: 60px;
+        }
+
+        .premium-panel {
+            background: rgba(25, 20, 45, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .panel-head {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-head h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .panel-head i {
+            color: var(--primary);
+        }
+
+        .panel-body {
+            padding: 30px;
+            background: #ffffff;
+        }
+
+        .premium-table-wrap {
+            overflow-x: auto;
+        }
+
+        .premium-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .premium-table th {
+            padding: 15px 20px;
+            text-align: left;
+            color: rgba(0, 0, 0, 0.6);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .premium-table td {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 18px 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            color: #000000;
+        }
+
+        .premium-table td strong {
+            color: #000000;
+        }
+
+        .premium-table td:first-child {
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .premium-table td:last-child {
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0 15px 15px 0;
+        }
+
+        .sub-cat-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-student {
+            background: rgba(0, 122, 122, 0.1);
+            color: #007a7a;
+        }
+
+        .badge-faculty {
+            background: rgba(234, 88, 12, 0.1);
+            color: #ea580c;
+        }
+
+        .badge-delegate {
+            background: rgba(124, 58, 237, 0.1);
+            color: #7c3aed;
+        }
+
+        .badge-sponsor {
+            background: rgba(219, 39, 119, 0.1);
+            color: #db2777;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .admin-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .stats-summary {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .mini-stat {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 15px 25px;
+            flex: 1;
+        }
+
+        .mini-stat h4 {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .mini-stat .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+    </style>
+</head>
+
+<body style="min-height: 100vh; background: linear-gradient(135deg, #0a0e27 0%, #1a1535 100%);">
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="opacity: 0.2;"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container"
+        style="width: 100%; height: auto; border-radius: 0; max-width: 100%; background: transparent; box-shadow: none;">
+        <!-- Main Navbar -->
+        <header class="main-header admin-header">
+            <div class="logo premium-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div class="logo-text">
+                    <span class="uni-name">MNC</span>
+                    <span class="uni-sub">UNIVERSITY</span>
+                </div>
+            </div>
+
+            <nav class="desktop-nav">
+                <a href="admin-dashboard.html" class="nav-link">Dashboard</a>
+                <a href="active-events.html" class="nav-link">Live Portal</a>
+                <a href="admin-registrations.html" class="nav-link active">Registrations</a>
+                <a href="admin-settings.html" class="nav-link">Settings</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="admin-profile-btn">
+                    <div class="admin-avatar" id="header-admin-avatar">AD</div>
+                    <span class="welcome-text" id="header-admin-name"
+                        style="color: white; font-weight: 600;">Admin</span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-danger-outline" style="border-radius: 30px;">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <main class="registrations-layout">
+            <div class="stats-summary">
+                <div class="mini-stat">
+                    <h4>Total Registrations</h4>
+                    <div class="value" id="total-reg-count">0</div>
+                </div>
+                <div class="mini-stat" onclick="window.location.href='active-events.html'" style="cursor: pointer;">
+                    <h4>Active Events</h4>
+                    <div class="value" id="active-events-count">0</div>
+                </div>
+            </div>
+
+            <div class="premium-panel">
+                <div class="panel-head">
+                    <h3><i class="fa-solid fa-users-viewfinder"></i> Registrations</h3>
+                    <div class="panel-actions" style="display: flex; gap: 15px;">
+                        <select id="admin-category-filter" class="glass-input"
+                            style="width: 180px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 8px 15px;">
+                            <option value="">Category (Sub-cat)</option>
+                            <option value="student">Students</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="external">External</option>
+                            <option value="sponsor">Sponsor</option>
+                        </select>
+                        <select id="admin-event-filter" class="glass-input"
+                            style="width: 200px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 8px 15px;">
+                            <option value="">All Events (Category)</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Literary">Literary</option>
+                            <option value="Arts">Arts</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Hackathon">Hackathon</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <select id="admin-specific-event-filter" class="glass-input"
+                            style="width: 220px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 8px 15px;">
+                            <option value="">Specific Event</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="premium-table-wrap">
+                        <table class="premium-table">
+                            <thead>
+                                <tr>
+                                    <th>Reg.ID</th>
+                                    <th>Member Name</th>
+                                    <th>Email ID</th>
+                                    <th>Enrolled Event</th>
+                                    <th>Event Category</th>
+                                    <th>Sub-Category</th>
+                                    <th>Registry Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-registrations-tbody">
+                                <!-- Data injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Use the existing AdminController or manually initialize for this page
+        // Since script.js already detects pages, I'll update script.js to include this page
+    </script>
+</body>
+
+</html>

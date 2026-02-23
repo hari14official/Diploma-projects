@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | MNC Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="checkout-header">
+        <div class="checkout-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>MNC<br><small>UNIVERSITY</small></span>
+        </div>
+        <nav class="checkout-nav">
+            <a href="index.html">Home</a>
+            <a href="events.html">Events</a>
+            <a href="#" id="chk-services-btn">Services</a>
+        </nav>
+        <div class="checkout-header-right">
+            <a href="events.html" style="color: inherit; text-decoration: none; cursor: pointer;"
+                aria-label="Search Events"><i class="fa-solid fa-search" aria-hidden="true"></i></a>
+            <button class="user-avatar-small" id="user-avatar"
+                style="cursor: pointer; border: none; padding: 0; outline: none; background: white;"
+                onclick="globalThis.location.href='student-portal.html'">US</button>
+        </div>
+    </header>
+    <main class="checkout-main">
+        <button class="back-link" style="background: none; border: none; padding: 0; cursor: pointer;"
+            onclick="history.back()">
+            < Back</button>
+                <h1 class="checkout-title">Checkout</h1>
+
+                <div class="checkout-grid">
+                    <div class="checkout-left">
+                        <div class="checkout-section">
+                            <div class="section-title">Your Items</div>
+                            <div class="item-details">
+                                <div class="item-info">
+                                    <img src="https://picsum.photos/400" id="chk-img" alt="Event" class="item-img">
+                                    <div class="item-text">
+                                        <h3 id="chk-title">Event Title</h3>
+                                        <div class="item-date" id="chk-date">Date</div>
+                                        <div class="item-desc">
+                                            <strong>Category:</strong> <span id="chk-category">Cat</span><br>
+                                            <strong>Ticket:</strong> <span id="chk-subcategory">Type</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-price" id="chk-price">₹0.00</div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-section">
+                            <div class="section-title">Extra Info</div>
+                            <div class="extra-info-grid">
+                                <div class="info-block">
+                                    <i class="fa-solid fa-rotate-left info-icon"></i>
+                                    <div class="info-content">
+                                        <h4>Returns</h4>
+                                        <p>This item is a non-returnable item.</p>
+                                    </div>
+                                </div>
+                                <div class="info-block">
+                                    <i class="fa-solid fa-truck-fast info-icon"></i>
+                                    <div class="info-content">
+                                        <h4>Delivery</h4>
+                                        <p>After the payment is successfully processed, the ticket will be available in
+                                            "My Registrations". For any additional details or verification, the event
+                                            organizer will follow up with further information.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-right">
+                        <div class="checkout-section">
+                            <div class="section-title">Summary</div>
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="chk-subtotal">₹0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Discount</span>
+                                <span>-</span>
+                            </div>
+                            <div class="summary-total summary-row">
+                                <span>Total</span>
+                                <span id="chk-total">₹0.00</span>
+                            </div>
+
+                            <div class="section-title"
+                                style="margin-top:25px; padding: 2px 6px; background:#002e6e; color: white; display:inline-block; border-radius:4px; font-size:0.8rem; font-style:italic; border-bottom: none;">
+                                Payment Gateway</div>
+                            <div class="payment-option">
+                                <div class="payment-option-left">
+                                    <span class="paytm-logo">pay<span style="color:#00baf2">tm</span></span>
+                                    <div style="display:flex; flex-direction:column; margin-left: 8px;">
+                                        <div style="font-size: 0.9rem; font-weight: 600; color: #333;">PayTM</div>
+                                        <div class="payment-option-desc">UPI/Debit/Credit Card</div>
+                                    </div>
+                                </div>
+                                <div class="radio-circle"></div>
+                            </div>
+                            <button class="btn-pay" id="pay-btn"
+                                style="margin-top:15px; background: #00ba7c; padding: 14px;">
+                                <i class="fa-solid fa-money-bill-wave"></i> Pay with PayTM
+                            </button>
+                        </div>
+                    </div>
+                </div>
+    </main>
+
+    <footer class="checkout-footer">
+        <div class="footer-left">
+            <div class="footer-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>MNC<br><small>UNIVERSITY</small></span>
+            </div>
+            <p>MNC University, also known as MNC Institute of Technology, is a research university located in Amaravati.
+                The university focuses on excellence in education and innovation.</p>
+        </div>
+        <div class="footer-links-grid">
+            <div class="footer-column">
+                <h4>QUICK ACCESS</h4>
+                <a href="#">Internal POS</a>
+                <a href="events.html">All Events</a>
+                <a href="#">Gym</a>
+            </div>
+            <div class="footer-column">
+                <h4>RESOURCES</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <div class="footer-bottom">
+        Copyright © 2026 Software Development Cell, MNC University, Andhra Pradesh.
+    </div>
+
+    <!-- Paytm Modal overlay -->
+    <div class="paytm-modal-overlay" id="paytm-modal">
+        <div class="paytm-modal-content">
+            <div class="paytm-modal-header">
+                <div class="paytm-header-left">
+                    <div class="paytm-header-icon">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div class="paytm-header-text">
+                        <span>MNC University</span>
+                        <small>Andhra Pradesh</small>
+                    </div>
+                </div>
+                <div class="paytm-header-right">
+                    <span class="paytm-logo-modal">pay<span style="color:#00baf2">tm</span> <span
+                            class="pg-badge">PG</span></span>
+                    <i class="fa-solid fa-xmark close-paytm" id="close-paytm-modal"></i>
+                </div>
+            </div>
+            <div class="paytm-modal-body">
+                <div class="paytm-amount">
+                    Select an option to pay <strong id="paytm-modal-amount">₹500</strong>
+                </div>
+
+                <div class="paytm-qr-section">
+                    <img src="" alt="QR Code" class="paytm-qr" style="width: 100px; height: 100px;">
+                    <div class="paytm-qr-text">
+                        <p>Scan with any UPI App</p>
+                        <div class="upi-icons">
+                            <i class="fa-brands fa-google-pay" style="color: #4285f4;"></i>
+                            <i class="fa-solid fa-phone" style="color: #673ab7; font-size:0.9rem;"></i>
+                            <span style="font-size: 0.75rem; color:#666;">& more</span>
+                        </div>
+                        <small>Fees might be applied <i class="fa-regular fa-circle-info"></i></small>
+                    </div>
+                </div>
+
+                <div class="paytm-options-section">
+                    <h4>More Payment Options</h4>
+
+                    <!-- Card Option -->
+                    <div class="paytm-option-container" style="margin-bottom: 8px;">
+                        <div class="paytm-option-row" id="pay-card-option" style="margin-bottom: 0;">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <div class="option-text">
+                                <div>Credit and Debit Cards</div>
+                                <small>Visa, Mastercard & more</small>
+                            </div>
+                            <i class="fa-solid fa-chevron-right" id="pay-card-icon"></i>
+                        </div>
+                        <div id="pay-card-form"
+                            style="display:none; padding: 15px; border: 1px solid #eee; border-top: none; border-radius: 0 0 6px 6px; background: #fafafa;">
+                            <input type="text" placeholder="Card Number"
+                                style="width:100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px; outline: none; box-sizing: border-box;">
+                            <div style="display:flex; gap: 10px; margin-bottom: 15px;">
+                                <input type="text" placeholder="MM/YY"
+                                    style="width:50%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; outline: none; box-sizing: border-box;">
+                                <input type="text" placeholder="CVV"
+                                    style="width:50%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; outline: none; box-sizing: border-box;">
+                            </div>
+                            <button class="btn-proceed proceed-card-btn" style="width: 100%;">Pay Securely</button>
+                        </div>
+                    </div>
+
+                    <!-- UPI Option -->
+                    <div class="paytm-option-container" style="margin-bottom: 8px;">
+                        <div class="paytm-option-row" id="pay-upi-option" style="margin-bottom: 0;">
+                            <i class="fa-brands fa-google-pay" style="color:#2a2a2a;"></i>
+                            <div class="option-text">
+                                <div>UPI</div>
+                                <small>Google Pay, PhonePe & more</small>
+                            </div>
+                            <i class="fa-solid fa-chevron-right" id="pay-upi-icon"></i>
+                        </div>
+                        <div id="pay-upi-form"
+                            style="display:none; padding: 15px; border: 1px solid #eee; border-top: none; border-radius: 0 0 6px 6px; background: #fafafa; text-align: center;">
+                            <img src="" id="upi-qr-img"
+                                style="width: 120px; height: 120px; margin: 0 auto 10px; display: block; border: 1px solid #ddd; border-radius: 8px; padding: 5px; background: white;"
+                                alt="UPI QR">
+                            <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 15px;">Scan to Pay</div>
+                            <div style="display:flex; align-items: center; margin-bottom: 15px;">
+                                <div style="flex:1; border-bottom: 1px solid #ddd;"></div>
+                                <div style="padding: 0 10px; font-size: 0.8rem; color: #777;">OR Enter UPI ID</div>
+                                <div style="flex:1; border-bottom: 1px solid #ddd;"></div>
+                            </div>
+                            <input type="text" placeholder="example@upi"
+                                style="width:100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; outline: none; box-sizing: border-box;">
+                            <button class="btn-proceed proceed-card-btn" style="width: 100%;">Verify & Pay</button>
+                        </div>
+                    </div>
+
+                    <!-- Net Banking Option -->
+                    <div class="paytm-option-container" style="margin-bottom: 8px;">
+                        <div class="paytm-option-row" id="pay-netbanking-option" style="margin-bottom: 0;">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <div class="option-text">
+                                <div>Net Banking</div>
+                                <small>All major banks supported</small>
+                            </div>
+                            <i class="fa-solid fa-chevron-right" id="pay-netbanking-icon"></i>
+                        </div>
+                        <div id="pay-netbanking-form"
+                            style="display:none; padding: 15px; border: 1px solid #eee; border-top: none; border-radius: 0 0 6px 6px; background: #fafafa;">
+                            <select
+                                style="width:100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; background: white; outline: none; box-sizing: border-box;">
+                                <option value="">Select your Bank</option>
+                                <option value="sbi">State Bank of India</option>
+                                <option value="hdfc">HDFC Bank</option>
+                                <option value="icici">ICICI Bank</option>
+                                <option value="axis">Axis Bank</option>
+                            </select>
+                            <button class="btn-proceed proceed-card-btn" style="width: 100%;">Pay Securely</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paytm-login-section">
+                    <h4>Login to Pay with Paytm</h4>
+                    <p>Pay with Paytm Wallet <a href="#">Know More</a></p>
+                    <div class="paytm-input-group">
+                        <span class="prefix">+91</span>
+                        <input type="text" placeholder="Enter Mobile Number">
+                        <i class="fa-solid fa-circle-xmark clear-input"></i>
+                    </div>
+                    <button class="btn-proceed" id="paytm-proceed-btn">
+                        <i class="fa-solid fa-shield-halved"></i> Proceed Securely
+                    </button>
+                </div>
+            </div>
+
+            <div class="paytm-modal-footer">
+                <i class="fa-solid fa-shield-check" style="color:#00baf2;"></i> 100% Secure Payments Powered by <span
+                    class="paytm-logo-modal" style="font-size:0.8rem; margin-left:4px;">pay<span
+                        style="color:#00baf2">tm</span> <span class="pg-badge">PG</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Modal -->
+    <div class="paytm-modal-overlay" id="services-modal">
+        <div class="paytm-modal-content"
+            style="padding: 25px; background: white; border-radius: 8px; width: 90%; max-width: 500px; text-align: left; position: relative;">
+            <i class="fa-solid fa-xmark close-paytm" id="close-services-modal"
+                style="position: absolute; right: 15px; top: 15px; cursor: pointer; color: #888; font-size: 1.2rem;"></i>
+            <h2 style="margin-bottom: 20px; font-size: 1.5rem; color: #333; font-weight: 600;">Our Services</h2>
+            <ul style="list-style-type: none; padding: 0; color: #555; line-height: 1.8; font-size: 0.95rem;">
+                <li style="margin-bottom: 12px;"><i class="fa-solid fa-check"
+                        style="color: #00baf2; margin-right: 10px;"></i> <strong>Event Registration:</strong> Quick and
+                    easy online event sign-ups.</li>
+                <li style="margin-bottom: 12px;"><i class="fa-solid fa-check"
+                        style="color: #00baf2; margin-right: 10px;"></i> <strong>E-Ticketing:</strong> Instant digital
+                    tickets with seat allocation info.</li>
+                <li style="margin-bottom: 12px;"><i class="fa-solid fa-check"
+                        style="color: #00baf2; margin-right: 10px;"></i> <strong>Personalized Dashboard:</strong> Track
+                    your upcoming and past events efficiently.</li>
+                <li style="margin-bottom: 12px;"><i class="fa-solid fa-check"
+                        style="color: #00baf2; margin-right: 10px;"></i> <strong>Admin Tools:</strong> Dashboard for
+                    administrators to manage and track event metrics.</li>
+                <li><i class="fa-solid fa-check" style="color: #00baf2; margin-right: 10px;"></i> <strong>Student
+                        Support:</strong> Dedicated helpdesk during fest season.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkoutData = JSON.parse(localStorage.getItem('checkoutData'));
+            if (checkoutData) {
+                document.getElementById('chk-title').textContent = checkoutData.title;
+                document.getElementById('chk-date').textContent = checkoutData.date;
+                document.getElementById('chk-price').textContent = '₹' + checkoutData.price.toFixed(2);
+                document.getElementById('chk-subtotal').textContent = '₹' + checkoutData.price.toFixed(2);
+                document.getElementById('chk-total').textContent = '₹' + checkoutData.price.toFixed(2);
+                document.getElementById('chk-category').textContent = checkoutData.category;
+                document.getElementById('chk-subcategory').textContent = checkoutData.subcategory;
+
+                if (checkoutData.img) {
+                    document.getElementById('chk-img').src = checkoutData.img;
+                }
+            } else {
+                alert('No checkout data found. Redirecting to home.');
+                globalThis.location.href = 'index.html';
+            }
+
+            // Sync Premium UI elements
+            if (typeof globalThis.syncPortalUI === 'function') {
+                globalThis.syncPortalUI();
+            }
+
+            const paytmModal = document.getElementById('paytm-modal');
+            const closePaytm = document.getElementById('close-paytm-modal');
+            const servicesBtn = document.getElementById('chk-services-btn');
+            const servicesModal = document.getElementById('services-modal');
+            const closeServicesBtn = document.getElementById('close-services-modal');
+
+            closePaytm.addEventListener('click', () => {
+                paytmModal.style.display = 'none';
+            });
+
+            if (servicesBtn && servicesModal && closeServicesBtn) {
+                servicesBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    servicesModal.style.display = 'flex';
+                });
+                closeServicesBtn.addEventListener('click', () => {
+                    servicesModal.style.display = 'none';
+                });
+            }
+
+            globalThis.addEventListener('click', (e) => {
+                if (e.target === servicesModal) servicesModal.style.display = 'none';
+                if (e.target === paytmModal) paytmModal.style.display = 'none';
+            });
+
+            // Set up expanding accordion for payment forms
+            const setupAccordion = (optionId, formId, iconId) => {
+                const option = document.getElementById(optionId);
+                const form = document.getElementById(formId);
+                const icon = document.getElementById(iconId);
+                if (option && form && icon) {
+                    option.addEventListener('click', () => {
+                        const isExpanded = form.style.display === 'block';
+                        // Collapse all
+                        document.getElementById('pay-card-form').style.display = 'none';
+                        document.getElementById('pay-upi-form').style.display = 'none';
+                        document.getElementById('pay-netbanking-form').style.display = 'none';
+                        document.getElementById('pay-card-icon').className = 'fa-solid fa-chevron-right';
+                        document.getElementById('pay-upi-icon').className = 'fa-solid fa-chevron-right';
+                        document.getElementById('pay-netbanking-icon').className = 'fa-solid fa-chevron-right';
+
+                        if (!isExpanded) {
+                            form.style.display = 'block';
+                            icon.className = 'fa-solid fa-chevron-down';
+                        }
+                    });
+                }
+            };
+            setupAccordion('pay-card-option', 'pay-card-form', 'pay-card-icon');
+            setupAccordion('pay-upi-option', 'pay-upi-form', 'pay-upi-icon');
+            setupAccordion('pay-netbanking-option', 'pay-netbanking-form', 'pay-netbanking-icon');
+
+            // Set up all "Pay" buttons to fire proceeding logic
+            const proceedBtns = document.querySelectorAll('.proceed-card-btn');
+            proceedBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('paytm-proceed-btn').click();
+                });
+            });
+
+            document.getElementById('pay-btn').addEventListener('click', () => {
+                if (!checkoutData) return;
+
+                const session = JSON.parse(sessionStorage.getItem('festPortal_session'));
+                if (!session) {
+                    alert('Session expired. Please sign in again.');
+                    globalThis.location.href = 'index.html';
+                    return;
+                }
+
+                const formattedAmt = checkoutData.price.toFixed(2);
+                document.getElementById('paytm-modal-amount').textContent = '₹' + formattedAmt;
+
+                // Dynamic QR generation
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=mncuniversity@sbi&pn=MNC+University&am=${formattedAmt}&cu=INR`;
+                const mainQr = document.querySelector('.paytm-qr');
+                if (mainQr) mainQr.src = qrUrl;
+                const upiQr = document.getElementById('upi-qr-img');
+                if (upiQr) upiQr.src = qrUrl;
+
+                paytmModal.style.display = 'flex';
+            });
+
+            document.getElementById('paytm-proceed-btn').addEventListener('click', () => {
+                const session = JSON.parse(sessionStorage.getItem('festPortal_session'));
+                if (!session) {
+                    alert('Session expired. Please sign in again.');
+                    globalThis.location.href = 'index.html';
+                    return;
+                }
+
+                const registrations = JSON.parse(localStorage.getItem('festPortal_registrations')) || [];
+
+                // Generate a random student name and department if missing
+                const emailParts = session.email.split('@');
+                const studentName = emailParts[0];
+
+                const newReg = {
+                    id: 'reg_' + Date.now(),
+                    eventId: checkoutData.eventId,
+                    eventTitle: checkoutData.title,
+                    eventDate: checkoutData.date,
+                    eventCategory: checkoutData.category,
+                    eventImage: checkoutData.img,
+                    studentName: studentName,
+                    email: session.email,
+                    department: checkoutData.subcategory,
+                    registeredAt: new Date().toISOString()
+                };
+
+                registrations.push(newReg);
+                localStorage.setItem('festPortal_registrations', JSON.stringify(registrations));
+
+                alert('Payment Successful! You are registered for the event.');
+                localStorage.removeItem('checkoutData');
+                globalThis.location.href = 'student-portal.html';
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Setup | MNC Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Image Setup -->
+    <div class="profile-page-bg">
+        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80"
+            alt="MNC Campus Background" class="campus-profile-bg">
+    </div>
+
+    <!-- Centered Profile Form Container -->
+    <div class="profile-setup-container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <h2>👋<br>Let's get you started</h2>
+                <p style="color: #555;">Fill in your details to get started</p>
+            </div>
+
+            <div class="profile-avatar-wrapper">
+                <button type="button" class="avatar-ring"
+                    style="position: relative; cursor: pointer; border: none; background: transparent; padding: 0;"
+                    onclick="document.getElementById('profile-img-upload').click()" aria-label="Upload Profile Image">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="profile-avatar-img"
+                        id="profile-avatar">
+                    <div
+                        style="position: absolute; bottom: 0; right: -5px; background: #0088cc; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; color: white; font-size: 0.7rem;">
+                        <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                    </div>
+                </button>
+                <input type="file" id="profile-img-upload" style="display: none;" accept="image/*">
+            </div>
+
+            <form id="profile-setup-form" class="profile-form">
+
+                <div class="profile-form-group">
+                    <label for="full-name">Full Name *</label>
+                    <div class="input-with-icon">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i>
+                        <input type="text" id="full-name" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="mobile-number">Mobile Number *</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <input type="tel" id="mobile-number" placeholder="Enter your mobile number" required>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="gender">Gender *</label>
+                    <select id="gender" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="profile-email-input">Email</label>
+                    <div class="input-with-icon disabled">
+                        <input type="email" id="profile-email-input" value="student@mnc.edu" disabled>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="designation">Select Designation *</label>
+                    <select id="designation" required>
+                        <option value="" disabled selected>Select Designation</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="staff">Staff</option>
+                        <option value="guest">Guest / Alumni</option>
+                    </select>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="organisation">Organisation *</label>
+                    <div class="input-with-icon">
+                        <i class="fa-regular fa-building" aria-hidden="true"></i>
+                        <input type="text" id="organisation" placeholder="University or Company Name" required>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="address">Address *</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <input type="text" id="address" placeholder="Enter your address" required>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="city">City *</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-city" aria-hidden="true"></i>
+                        <input type="text" id="city" placeholder="Enter your city" required>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="pin-code">Pin Code *</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-map-pin" aria-hidden="true"></i>
+                        <input type="text" id="pin-code" placeholder="Enter your pin code" required>
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="country">Country *</label>
+                    <select id="country" required>
+                        <option value="" disabled selected>Select a Country</option>
+                        <option value="india">India</option>
+                        <option value="usa">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="uae">United Arab Emirates</option>
+                        <option value="sg">Singapore</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <button type="button" id="profile-register-btn" class="btn profile-register-btn">Register</button>
+
+                <p class="profile-terms">
+                    By Signing in you agree to our <a href="#" id="terms-link">Terms of Service</a> and <a href="#"
+                        id="privacy-link">Privacy Policy</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- Terms/Privacy Modal overlay -->
+    <div id="terms-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card" style="max-width: 600px;">
+            <span class="close-modal" id="close-terms-modal">&times;</span>
+            <div class="auth-container">
+                <h2 class="auth-title" id="terms-title">Terms of Service</h2>
+                <div class="terms-scroll-area" id="terms-body"
+                    style="max-height: 400px; overflow-y: auto; padding-right: 15px; margin-top: 20px; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.6; text-align: left;">
+                    <!-- Content injected by JS -->
+                </div>
+                <button class="btn auth-btn auth-btn-primary" id="accept-terms-btn" style="margin-top: 30px;">
+                    Understand & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast for generic messages -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const registerBtn = document.getElementById('profile-register-btn');
+            const profileForm = document.getElementById('profile-setup-form');
+            const profileAvatar = document.getElementById('profile-avatar');
+            const urlParams = new URLSearchParams(globalThis.location.search);
+            const isEdit = urlParams.get('edit') === 'true';
+
+            if (isEdit) {
+                document.title = 'Edit Profile | MNC Events';
+                document.querySelector('.profile-header h2').innerHTML = '✏️<br>Update your profile';
+                registerBtn.textContent = 'Save Changes';
+
+                // Pre-fill data (either from edit mode or initial login capture)
+                const profileData = JSON.parse(localStorage.getItem('festPortal_userProfile'));
+                if (profileData) {
+                    if (document.getElementById('full-name')) document.getElementById('full-name').value = profileData.fullName || '';
+                    if (document.getElementById('profile-email-input')) document.getElementById('profile-email-input').value = profileData.email || '';
+
+                    if (isEdit) {
+                        if (document.getElementById('mobile-number')) document.getElementById('mobile-number').value = profileData.mobile || '';
+                        if (document.getElementById('gender')) document.getElementById('gender').value = profileData.gender || '';
+                        if (document.getElementById('designation')) document.getElementById('designation').value = profileData.designation || '';
+                        if (document.getElementById('organisation')) document.getElementById('organisation').value = profileData.organisation || '';
+                        if (document.getElementById('address')) document.getElementById('address').value = profileData.address || '';
+                        if (document.getElementById('city')) document.getElementById('city').value = profileData.city || '';
+                        if (document.getElementById('pin-code')) document.getElementById('pin-code').value = profileData.pinCode || '';
+                        if (document.getElementById('country')) document.getElementById('country').value = profileData.country || '';
+                        if (profileData.avatar) profileAvatar.src = profileData.avatar;
+                    }
+                }
+            }
+
+            // Image Upload Handler
+            const imgUpload = document.getElementById('profile-img-upload');
+            imgUpload.addEventListener('change', function () {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        profileAvatar.src = e.target.result;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            if (registerBtn && profileForm) {
+                registerBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+
+                    // Check if all required inputs are filled based on HTML5 validation
+                    if (!profileForm.checkValidity()) {
+                        profileForm.reportValidity();
+                        if (typeof showToast === 'function') {
+                            showToast('All Details Above are Necessary', 'error');
+                        } else {
+                            alert('All Details Above are Necessary');
+                        }
+                        return;
+                    }
+
+                    // Collect data
+                    const profileData = JSON.parse(localStorage.getItem('festPortal_userProfile')) || {};
+                    profileData.fullName = document.getElementById('full-name').value;
+                    profileData.mobile = document.getElementById('mobile-number').value;
+                    profileData.gender = document.getElementById('gender').value;
+                    profileData.email = document.getElementById('profile-email-input').value;
+                    profileData.designation = document.getElementById('designation').value;
+                    profileData.organisation = document.getElementById('organisation').value;
+                    profileData.address = document.getElementById('address').value;
+                    profileData.city = document.getElementById('city').value;
+                    profileData.pinCode = document.getElementById('pin-code').value;
+                    profileData.country = document.getElementById('country').value;
+                    profileData.avatar = profileAvatar.src;
+
+                    if (!profileData.joinedDate) {
+                        profileData.joinedDate = new Date().toISOString();
+                    }
+
+                    // Save to localStorage
+                    localStorage.setItem('festPortal_userProfile', JSON.stringify(profileData));
+
+                    // Show success toast
+                    if (typeof showToast === 'function') {
+                        showToast(isEdit ? 'Profile updated successfully!' : 'Registration successful!', 'success');
+                    }
+
+                    // Move to appropriate page
+                    setTimeout(() => {
+                        globalThis.location.href = isEdit ? 'profile.html' : 'events.html';
+                    }, 500);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

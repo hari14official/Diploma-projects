@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNC Events | Enriching Campus Life</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container landing-container">
+        <!-- Main Navbar -->
+        <header class="main-header transparent-header">
+            <div class="logo premium-logo landing-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div class="logo-text">
+                    <span class="uni-name">MNC</span>
+                    <span class="uni-sub">UNIVERSITY</span>
+                </div>
+            </div>
+
+            <nav class="desktop-nav">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link" id="nav-events">Events</a>
+                <a href="#" class="nav-link" id="nav-about">About</a>
+                <a href="#" class="nav-link" id="nav-services">Services <i class="fa-solid fa-chevron-down"></i></a>
+                <a href="#" class="nav-link" id="nav-contact">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" placeholder="Search..." class="header-search-input">
+                    <button class="btn-icon header-search-btn">
+                        <i class="fa-solid fa-search"></i>
+                    </button>
+                </div>
+                <button id="sign-in-btn" class="btn btn-primary btn-sign-in">
+                    Sign In
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80"
+                    alt="MNC Campus" class="campus-bg" id="hero-img">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <!-- Hero arrows for slider navigation -->
+            <button class="slider-arrow left" id="hero-prev"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="slider-arrow right" id="hero-next"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <div class="hero-content">
+                <h1 class="hero-title" id="hero-title">Introducing MNC Events</h1>
+                <p class="hero-subtitle" id="hero-subtitle">Discover a variety of workshops, Faculty Development
+                    Programs (FDPs), and
+                    events designed to enrich campus life at MNC. Engage in learning, networking, and professional
+                    development opportunities that foster innovation and growth.</p>
+                <div class="slider-dots" id="hero-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Login Modal overlay -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card">
+            <span class="close-modal">&times;</span>
+            <div class="auth-container">
+                <h2 class="auth-title">Login</h2>
+                <p class="auth-subtitle">Sign in to register for our events or to access your account</p>
+
+                <div class="auth-forms-container">
+                    <!-- Student Form -->
+                    <div id="student-auth-form" class="auth-form active-form">
+                        <form id="student-login-form">
+                            <input type="text" id="student-full-name" class="glass-input auth-input"
+                                placeholder="Enter Full Name" required>
+                            <input type="email" id="student-email" class="glass-input auth-input"
+                                placeholder="Enter Email Address" required>
+                            <input type="password" id="student-password" class="glass-input auth-input"
+                                placeholder="Enter Password" required>
+                            <button type="submit" class="btn auth-btn auth-btn-primary" id="student-enter-btn">
+                                Sign In
+                            </button>
+                        </form>
+
+                        <div class="auth-divider">
+                            <span>OR</span>
+                        </div>
+
+                        <button class="btn auth-btn auth-btn-google">
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"
+                                class="google-icon"> Continue with Google
+                        </button>
+
+                        <p class="auth-terms">
+                            By Signing in you agree to our <a href="#" id="terms-link">Terms of Service</a> and <a
+                                href="#" id="privacy-link">Privacy
+                                Policy</a>
+                        </p>
+
+                        <div class="auth-switch">
+                            <a href="#" id="show-admin-login" class="switch-link">Login as Administrator</a>
+                        </div>
+                    </div>
+
+                    <!-- Admin Form -->
+                    <div id="admin-auth-form" class="auth-form" style="display: none;">
+                        <h3 class="admin-login-head">Admin Portal</h3>
+                        <form id="admin-login-form">
+                            <input type="text" id="admin-id" class="glass-input auth-input" placeholder="Enter Admin ID"
+                                required>
+                            <input type="password" id="admin-password" class="glass-input auth-input"
+                                placeholder="Enter Admin Password" required>
+                            <p id="login-error" class="error-msg"></p>
+                            <button type="submit" class="btn auth-btn auth-btn-primary" id="admin-enter-btn">
+                                Access Dashboard
+                            </button>
+                        </form>
+
+                        <div class="auth-switch">
+                            <a href="#" id="show-student-login" class="switch-link">Back to Student Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Google Account Picker Simulation -->
+        <div id="google-modal" class="modal">
+            <div class="google-card"
+                style="background: white; width: 400px; padding: 40px; border-radius: 8px; color: #202124; font-family: 'Roboto', arial, sans-serif; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                <div style="margin-bottom: 20px;">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" style="width: 40px;">
+                </div>
+                <h2 style="font-size: 24px; font-weight: 400; margin-bottom: 10px; color: #000;">Choose an account</h2>
+                <p style="font-size: 16px; margin-bottom: 30px; color: #5f6368;">to continue to <span
+                        style="font-weight: 500;">MNC Events</span></p>
+
+                <div id="google-accounts-list"
+                    style="text-align: left; border-top: 1px solid #dadce0; border-bottom: 1px solid #dadce0; margin-bottom: 30px;">
+                    <!-- Mock account 1 -->
+                    <div class="google-account-item" id="google-acc-1"
+                        style="padding: 12px; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: background 0.2s;">
+                        <div
+                            style="width: 35px; height: 35px; background: #c9351e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 500;">
+                            H</div>
+                        <div>
+                            <div style="font-weight: 500; font-size: 14px; color: #3c4043;">Hari</div>
+                            <div style="font-size: 12px; color: #5f6368;">hari14official@gmail.com</div>
+                        </div>
+                    </div>
+                    <!-- Mock account 2 -->
+                    <div class="google-account-item" id="google-acc-2"
+                        style="padding: 12px; display: flex; align-items: center; gap: 15px; cursor: pointer; border-top: 1px solid #dadce0; transition: background 0.2s;">
+                        <div
+                            style="width: 35px; height: 35px; background: #4285f4; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 500;">
+                            S</div>
+                        <div>
+                            <div style="font-weight: 500; font-size: 14px; color: #3c4043;">Student User</div>
+                            <div style="font-size: 12px; color: #5f6368;">student@mnc.edu</div>
+                        </div>
+                    </div>
+                    <div class="google-account-item"
+                        style="padding: 12px; display: flex; align-items: center; gap: 15px; cursor: pointer; border-top: 1px solid #dadce0; transition: background 0.2s;">
+                        <div
+                            style="width: 35px; height: 35px; background: transparent; border: 1px solid #dadce0; color: #5f6368; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 500;">
+                            <i class="fa-solid fa-user-plus" style="font-size: 14px;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 500; font-size: 14px; color: #1a73e8;">Use another account</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="font-size: 12px; color: #5f6368; line-height: 1.5; text-align: left;">To continue, Google will
+                    share your name, email address, language preference, and profile picture with MNC Events. Before
+                    using
+                    this app, you can review MNC Events' <a href="#"
+                        style="color: #1a73e8; text-decoration: none;">privacy
+                        policy</a> and <a href="#" style="color: #1a73e8; text-decoration: none;">terms of service</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card contact-modal-card" style="max-width: 550px;">
+            <span class="close-modal" id="close-contact-modal">&times;</span>
+            <div class="auth-container">
+                <h2 class="auth-title">Contact Us</h2>
+                <p class="auth-subtitle">Get in touch with us through any of these platforms</p>
+                <div class="contact-icons-container">
+                    <div class="contact-icon-item icon-phone" id="contact-phone" title="Call Us">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Phone</span>
+                    </div>
+                    <a href="https://www.instagram.com/harx_.iz?igsh=MXRjcjUyajg4bHIzcg==" target="_blank"
+                        class="contact-icon-item icon-instagram" title="Instagram" id="contact-insta">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://wa.me/916383220503" target="_blank" class="contact-icon-item icon-whatsapp"
+                        title="WhatsApp" id="contact-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="mailto:hari14official@gmail.com" class="contact-icon-item icon-email" title="Email"
+                        id="contact-email">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="contact-icon-item icon-linkedin"
+                        title="LinkedIn" id="contact-linkedin">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://www.google.com/maps/place/Dharmapuri,+Tamil+Nadu/@12.1269522,78.1308845,14z/data=!3m1!4b1!4m6!3m5!1s0x3bac16f95a63ed01:0x3f2cb64e61c93aef!8m2!3d12.1210997!4d78.1582143!16zL20vMDVuNHl5?entry=ttu&g_ep=EgoyMDI2MDIxOC4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank" class="contact-icon-item icon-map" title="Our Location" id="contact-map">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Map</span>
+                    </a>
+                    <a href="https://x.com" target="_blank" class="contact-icon-item icon-x" title="X (Twitter)"
+                        id="contact-x">
+                        <i class="fa-brands fa-x-twitter"></i>
+                        <span>X</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms/Privacy Modal overlay -->
+    <div id="terms-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card" style="max-width: 600px;">
+            <span class="close-modal" id="close-terms-modal">&times;</span>
+            <div class="auth-container">
+                <h2 class="auth-title" id="terms-title">Terms of Service</h2>
+                <div class="terms-scroll-area" id="terms-body"
+                    style="max-height: 400px; overflow-y: auto; padding-right: 15px; margin-top: 20px; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.6; text-align: left;">
+                    <!-- Content injected by JS -->
+                </div>
+                <button class="btn auth-btn auth-btn-primary" id="accept-terms-btn" style="margin-top: 30px;">
+                    Understand & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast for generic messages -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | MNC Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .settings-layout {
+            max-width: 900px;
+            margin: 60px auto;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .settings-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .settings-card {
+            background: rgba(25, 20, 45, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .settings-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .settings-header i {
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .settings-body {
+            padding: 30px;
+        }
+
+        .settings-group {
+            margin-bottom: 25px;
+        }
+
+        .settings-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .settings-label {
+            display: block;
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: white;
+            width: 100%;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(255, 140, 50, 0.2);
+        }
+
+        .settings-footer {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        /* Specific admin styles from dashboard */
+        .admin-header {
+            background: rgba(10, 14, 39, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 15px;
+            border-radius: 30px;
+        }
+
+        .admin-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body
+    style="min-height: 100vh; background: linear-gradient(135deg, #0a0e27 0%, #1a1535 100%); display: block; overflow-y: auto;">
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="opacity: 0.2;"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container"
+        style="width: 100%; border-radius: 0; max-width: 100%; background: transparent; box-shadow: none;">
+        <!-- Main Navbar -->
+        <header class="main-header admin-header">
+            <div class="logo premium-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div class="logo-text">
+                    <span class="uni-name">MNC</span>
+                    <span class="uni-sub">UNIVERSITY</span>
+                </div>
+            </div>
+
+            <nav class="desktop-nav">
+                <a href="admin-dashboard.html" class="nav-link">Dashboard</a>
+                <a href="active-events.html" class="nav-link">Live Portal</a>
+                <a href="admin-registrations.html" class="nav-link">Registrations</a>
+                <a href="admin-settings.html" class="nav-link active">Settings</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="admin-profile-btn">
+                    <div class="admin-avatar" id="header-admin-avatar">AD</div>
+                    <span class="welcome-text" id="header-admin-name"
+                        style="color: white; font-weight: 600;">Admin</span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-danger-outline" style="border-radius: 30px;">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <main class="settings-layout">
+            <div class="section-title" style="margin-bottom: 40px;">
+                <h1 style="color: white; font-size: 2.5rem; font-weight: 800;">Portal Settings</h1>
+                <p style="color: rgba(255,255,255,0.6); margin-top: 10px;">Configure your event registration portal and
+                    security preferences.</p>
+            </div>
+
+            <div class="settings-grid">
+                <!-- Admin Profile Section -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <h3 style="color: white; margin: 0;">Admin Profile</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div style="display: flex; align-items: center; gap: 30px; margin-bottom: 30px;">
+                            <div style="position: relative;">
+                                <div id="admin-avatar-preview" class="admin-avatar"
+                                    style="width: 100px; height: 100px; font-size: 2.5rem; border: 2px solid var(--primary);">
+                                    AD</div>
+                                <label for="admin-avatar-upload"
+                                    style="position: absolute; bottom: 0; right: 0; background: var(--primary); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #1a1535;">
+                                    <i class="fa-solid fa-camera" style="font-size: 0.9rem; color: white;"></i>
+                                </label>
+                                <input type="file" id="admin-avatar-upload" hidden accept="image/*">
+                            </div>
+                            <div style="flex: 1;">
+                                <div class="settings-group" style="margin-bottom: 15px;">
+                                    <label for="admin-name" class="settings-label">Admin Full Name</label>
+                                    <input type="text" id="admin-name" class="glass-input" value="Administrator">
+                                </div>
+                                <div class="settings-group" style="margin-bottom: 0;">
+                                    <label for="admin-id-field" class="settings-label">Admin ID (Username)</label>
+                                    <input type="text" id="admin-id-field" class="glass-input" value="admin">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-footer">
+                        <button class="btn btn-primary" onclick="saveAdminProfile()">Save Profile</button>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3 style="color: white; margin: 0;">Security & Password</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="settings-group">
+                            <label for="curr-pass" class="settings-label">Current Password</label>
+                            <input type="password" id="curr-pass" class="glass-input" value="admin123" readonly>
+                        </div>
+                        <div class="settings-group">
+                            <label for="new-pass" class="settings-label">New Password</label>
+                            <input type="password" id="new-pass" class="glass-input" placeholder="Enter new password">
+                        </div>
+                    </div>
+                    <div class="settings-footer">
+                        <button class="btn btn-primary" onclick="showToast('Password updated successfully!')">Update
+                            Password</button>
+                    </div>
+                </div>
+
+                <!-- General Configuration -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h3 style="color: white; margin: 0;">University & Portal Details</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="settings-group">
+                            <label for="portal-name" class="settings-label">Portal Display Name</label>
+                            <input type="text" id="portal-name" class="glass-input"
+                                value="MNC Events Registration Portal">
+                        </div>
+                        <div class="settings-group">
+                            <label for="uni-name-field" class="settings-label">University Name</label>
+                            <input type="text" id="uni-name-field" class="glass-input" value="MNC University">
+                        </div>
+                        <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="settings-group">
+                                <label for="admin-email-field" class="settings-label">Admin Email ID</label>
+                                <input type="email" id="admin-email-field" class="glass-input" value="admin@mnc.edu">
+                            </div>
+                            <div class="settings-group">
+                                <label for="admin-phone-field" class="settings-label">Contact Phone Number</label>
+                                <input type="tel" id="admin-phone-field" class="glass-input" value="+91 6383220503">
+                            </div>
+                        </div>
+                        <div class="settings-group">
+                            <label for="uni-location" class="settings-label">University Location (Campus)</label>
+                            <input type="text" id="uni-location" class="glass-input"
+                                value="Dharmapuri, Tamil Nadu, India">
+                        </div>
+                    </div>
+                    <div class="settings-footer">
+                        <button class="btn btn-primary"
+                            onclick="showToast('University configuration saved!', 'success')">Save
+                            Changes</button>
+                    </div>
+                </div>
+
+                <!-- Maintenance -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <i class="fa-solid fa-gears"></i>
+                        <h3 style="color: white; margin: 0;">System Maintenance</h3>
+                    </div>
+                    <div class="settings-body">
+                        <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">Use these tools to manage your
+                            database storage. Be careful: these actions are permanent.</p>
+                        <div style="display: flex; gap: 15px;">
+                            <button class="btn btn-danger-outline"
+                                onclick="if(confirm('Clear all registrations?')) { localStorage.removeItem('festPortal_registrations'); showToast('All registrations cleared!'); }">
+                                <i class="fa-solid fa-trash"></i> Reset Registrations
+                            </button>
+                            <button class="btn btn-danger-outline"
+                                onclick="if(confirm('Clear all events?')) { localStorage.removeItem('festPortal_events'); showToast('All events cleared!'); }">
+                                <i class="fa-solid fa-calendar-xmark"></i> Reset Events
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Check auth on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const session = JSON.parse(sessionStorage.getItem('festPortal_session'));
+            if (!session || session.role !== 'admin') {
+                globalThis.location.href = 'index.html';
+            }
+
+            // Load saved profile data
+            const savedName = localStorage.getItem('festPortal_adminName') || 'Administrator';
+            const savedId = localStorage.getItem('festPortal_adminId') || 'admin';
+            const savedAvatar = localStorage.getItem('festPortal_adminAvatar');
+
+            document.getElementById('admin-name').value = savedName;
+            document.getElementById('admin-id-field').value = savedId;
+            document.getElementById('header-admin-name').textContent = savedName.split(' ')[0]; // Show first name
+
+            const updateAvatarUI = (avatarData) => {
+                const preview = document.getElementById('admin-avatar-preview');
+                const headerAvatar = document.getElementById('header-admin-avatar');
+
+                if (avatarData) {
+                    [preview, headerAvatar].forEach(el => {
+                        el.style.backgroundImage = `url(${avatarData})`;
+                        el.style.backgroundSize = 'cover';
+                        el.textContent = '';
+                    });
+                } else {
+                    const initials = savedName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                    if (preview) preview.textContent = initials || 'AD';
+                    if (headerAvatar) headerAvatar.textContent = initials || 'AD';
+                }
+            };
+
+            updateAvatarUI(savedAvatar);
+        });
+
+        // Avatar Upload Logic
+        const avatarUpload = document.getElementById('admin-avatar-upload');
+        const avatarPreview = document.getElementById('admin-avatar-preview');
+
+        avatarUpload.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    const base64Image = event.target.result;
+                    avatarPreview.style.backgroundImage = `url(${base64Image})`;
+                    avatarPreview.style.backgroundSize = 'cover';
+                    avatarPreview.textContent = '';
+                    localStorage.setItem('festPortal_adminAvatar', base64Image);
+                    showToast('Profile picture preview updated!', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function saveAdminProfile() {
+            const name = document.getElementById('admin-name').value;
+            const id = document.getElementById('admin-id-field').value;
+
+            localStorage.setItem('festPortal_adminName', name);
+            localStorage.setItem('festPortal_adminId', id);
+
+            showToast('Admin profile saved successfully!', 'success');
+
+            // Highlight the change in header if possible (reload to sync)
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

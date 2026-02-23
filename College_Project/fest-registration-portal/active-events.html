@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Events | MNC Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .glass-input-premium {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: white;
+            width: 100%;
+            outline: none;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .glass-input-premium:focus {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(255, 140, 50, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .admin-edit-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 5;
+            backdrop-filter: blur(2px);
+        }
+
+        .feature-event-card:hover .admin-edit-overlay {
+            opacity: 1;
+        }
+
+        .edit-badge {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(255, 140, 50, 0.4);
+        }
+    </style>
+</head>
+
+<body class="events-page-body">
+
+    <!-- Navbar -->
+    <header class="events-navbar">
+        <div class="events-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>MNC<br><small>UNIVERSITY</small></span>
+        </div>
+
+        <nav class="events-nav-links">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="active-events.html" class="active">Live Portal</a>
+            <a href="admin-registrations.html">Registrations</a>
+            <a href="admin-settings.html">Settings</a>
+            <a href="create-event.html">Launch Event</a>
+        </nav>
+
+        <div class="events-nav-actions">
+            <div class="user-profile-dropdown" style="position: relative;">
+                <div class="user-avatar-circle" id="header-admin-avatar" role="button" tabindex="0">AD</div>
+                <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+                    <div class="dropdown-user-info">
+                        <strong id="header-admin-name">Administrator</strong>
+                        <span>admin@mnc.edu</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="admin-dashboard.html" class="dropdown-item">Control Panel</a>
+                    <a href="#" id="logout-btn" class="dropdown-item text-danger"><i
+                            class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Events Banner -->
+    <div class="events-hero"
+        style="background: linear-gradient(rgba(10, 14, 39, 0.8), rgba(10, 14, 39, 0.8)), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center;">
+        <div class="events-hero-content">
+            <div class="events-hero-text">
+                <h1>Active Events Portal</h1>
+                <p>Live view of all published campus events</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="events-container">
+        <div class="section-title">
+            <div class="icon-wrap">
+                <i class="fa-solid fa-tower-broadcast" style="color: #10b981;"></i>
+            </div>
+            <h2>Currently Live Events</h2>
+        </div>
+
+        <div class="events-grid-layout" id="active-events-grid">
+            <!-- Dynamically populated -->
+        </div>
+    </main>
+
+    <!-- Edit Modal (Reused from dashboard) -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content glass-card"
+            style="max-width: 600px; background: #1a1f3c; color: white; position: relative; padding: 40px; max-height: 90vh; overflow-y: auto;">
+            <button class="close-modal" id="close-modal-btn" aria-label="Close"
+                style="position: absolute; top: 20px; right: 25px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: rgba(255,255,255,0.6); transition: color 0.3s;"
+                onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 style="margin-bottom: 25px;"><i class="fa-solid fa-edit"></i> Edit Event Details</h2>
+            <form id="edit-event-form">
+                <input type="hidden" id="edit-event-id">
+                <div class="form-group">
+                    <label for="edit-title">Event Title</label>
+                    <input type="text" id="edit-title" class="glass-input-premium" required>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="edit-category">Category</label>
+                        <select id="edit-category" class="glass-input-premium" required>
+                            <option value="Technical">Technical</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Literary">Literary</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Hackathon">Hackathon</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-seats">Seat Limit</label>
+                        <input type="number" id="edit-seats" class="glass-input-premium" required>
+                    </div>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="edit-date">Start Date</label>
+                        <input type="date" id="edit-date" class="glass-input-premium" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-end-date">End Date</label>
+                        <input type="date" id="edit-end-date" class="glass-input-premium" required>
+                    </div>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="edit-time">Event Time</label>
+                        <input type="time" id="edit-time" class="glass-input-premium" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-location">Location</label>
+                        <input type="text" id="edit-location" class="glass-input-premium" placeholder="e.g. Auditorium"
+                            required>
+                    </div>
+                </div>
+                <!-- Amount Fields -->
+                <div class="form-group" style="margin-top: 15px;">
+                    <span
+                        style="color:rgba(255,255,255,0.6); font-size: 0.85rem; margin-bottom: 10px; display: block;">Registration
+                        Amounts (₹)</span>
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="edit-amount-student" style="font-size: 0.75rem; opacity: 0.7;">Student</label>
+                            <input type="number" id="edit-amount-student" class="glass-input-premium"
+                                style="padding: 8px 12px;" min="0" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="edit-amount-faculty" style="font-size: 0.75rem; opacity: 0.7;">Faculty</label>
+                            <input type="number" id="edit-amount-faculty" class="glass-input-premium"
+                                style="padding: 8px 12px;" min="0" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="edit-amount-external" style="font-size: 0.75rem; opacity: 0.7;">External</label>
+                            <input type="number" id="edit-amount-external" class="glass-input-premium"
+                                style="padding: 8px 12px;" min="0" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="edit-amount-sponsor" style="font-size: 0.75rem; opacity: 0.7;">Sponsor</label>
+                            <input type="number" id="edit-amount-sponsor" class="glass-input-premium"
+                                style="padding: 8px 12px;" min="0" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-image">Banner Image URL (Optional)</label>
+                    <input type="text" id="edit-image" class="glass-input-premium"
+                        placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="form-group">
+                    <label for="edit-description">Description</label>
+                    <textarea id="edit-description" class="glass-input-premium" rows="3" required></textarea>
+                </div>
+                <div style="margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; padding: 14px; font-weight: 600; border-radius: 12px;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof globalThis.initActiveEventsPage === 'function') {
+                globalThis.initActiveEventsPage();
+            }
+        });
+    </script>
+</body>
+
+</html>

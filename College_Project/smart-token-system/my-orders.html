@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus-Crave | My Orders</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #f1f3f4;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f0f0f0;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-queue {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status-cooking {
+            background: #fff3e0;
+            color: #bf360c;
+        }
+
+        .status-ready {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-completed {
+            background: #f5f5f5;
+            color: #616161;
+        }
+
+        .item-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-thumb {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .reorder-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            text-align: center;
+            display: block;
+        }
+
+        .reorder-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Stepper */
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .stepper::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #f0f0f0;
+            z-index: 0;
+        }
+
+        .step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            flex: 1;
+        }
+
+        .step-dot {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            margin: 0 auto 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #757575;
+        }
+
+        .step.active .step-dot {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 10px;
+            color: #999;
+            font-weight: 600;
+        }
+
+        .step.active .step-label {
+            color: var(--primary-color);
+        }
+
+        .star-button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star-button.active {
+            color: #ffc107;
+        }
+
+        .star-button:hover {
+            color: #ffd54f;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" style="padding-bottom: 80px;">
+        <header class="flex justify-between items-center" style="margin-bottom: 1.5rem;">
+            <h1>My Orders</h1>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('active')">Active</button>
+            <button class="tab-btn" onclick="switchTab('history')">History</button>
+        </div>
+
+        <div id="orders-container">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="modal-overlay"
+        style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center;">
+        <div class="card"
+            style="width: 90%; max-width: 400px; background: white; padding: 1.5rem; border-radius: 12px; display: flex; flex-direction: column;">
+            <h3 style="margin-bottom: 0.5rem;">Rate Item</h3>
+            <p id="review-item-name" style="color: #666; margin-bottom: 1rem; font-weight: 500;"></p>
+            <form id="review-form">
+                <input type="hidden" id="review-item-id">
+                <input type="hidden" id="review-order-id">
+                <div class="flex gap-2 justify-center" style="margin-bottom: 1rem;">
+                    <button type="button" class="star-button" data-rating="1">★</button>
+                    <button type="button" class="star-button" data-rating="2">★</button>
+                    <button type="button" class="star-button" data-rating="3">★</button>
+                    <button type="button" class="star-button" data-rating="4">★</button>
+                    <button type="button" class="star-button" data-rating="5">★</button>
+                </div>
+                <input type="hidden" id="review-rating" value="0">
+                <textarea id="review-text" rows="3"
+                    style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 1rem; font-family: inherit;"
+                    placeholder="Write a review..."></textarea>
+                <div class="flex gap-2">
+                    <button type="button" class="btn btn-secondary" style="flex: 1;"
+                        onclick="closeReviewModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg></span>
+            <span>Home</span>
+        </a>
+        <a href="menu.html" class="nav-item">
+            <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                    <path d="M7 2v20" />
+                    <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                </svg></span>
+            <span>Menu</span>
+        </a>
+        <a href="my-orders.html" class="nav-item active">
+            <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg></span>
+            <span>Orders</span>
+        </a>
+    </nav>
+
+    <script type="module">
+        import state from './SharedState.js';
+
+        // State
+        let currentTab = 'active';
+
+        // -- Render Logic --
+        function render() {
+            const container = document.getElementById('orders-container');
+            const allOrders = state.getOrders();
+            const activeOrders = allOrders.filter(o => o.status !== 'Completed');
+            const historyOrders = allOrders.filter(o => o.status === 'Completed').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            const ordersToShow = currentTab === 'active' ? activeOrders : historyOrders;
+
+            container.innerHTML = '';
+
+            if (ordersToShow.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; margin-top: 4rem; color: #999;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem;"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+                        <p>No ${currentTab} orders found.</p>
+                        ${currentTab === 'active' ? '<a href="menu.html" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Browse Menu</a>' : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            ordersToShow.forEach(order => {
+                const isHistory = currentTab === 'history';
+                const s = order.status.toLowerCase();
+                let statusClass = `status-${s}`;
+                if (s === 'processing' || s === 'in queue') statusClass = 'status-queue';
+                if (s === 'preparing') statusClass = 'status-cooking';
+
+                const date = new Date(order.timestamp).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+
+                // Stepper logic
+                const stepState = (step) => {
+                    const status = order.status.toLowerCase();
+                    const map = { 'processing': 1, 'cooking': 2, 'ready': 3 };
+                    let current = map[status];
+                    if (current === undefined) {
+                        current = (status === 'preparing' ? 2 : 1);
+                    }
+                    return current >= step ? 'active' : '';
+                };
+
+                const el = document.createElement('div');
+                el.className = 'order-card animate-pop';
+
+                // Generate Items HTML with images
+                const itemsHtml = order.items.map(item => {
+                    return `
+                        <div class="item-row">
+                             <img src="${item.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=50'}" class="item-thumb" alt="${item.name}" onerror="this.src='https://via.placeholder.com/50?text=Food'">
+                            <div style="flex: 1;">
+                                <div class="flex justify-between">
+                                    <span style="font-weight: 500;">${item.quantity}x ${item.name}</span>
+                                    <span>₹${((item.offerPrice || item.price) * item.quantity).toFixed(2)}</span>
+                                </div>
+                                ${(() => {
+                            if (!item.customization) return '';
+                            const text = item.customization.addons && item.customization.addons.length > 0
+                                ? item.customization.addons.join(', ')
+                                : 'Customized';
+                            return `<div style="font-size: 0.8rem; color: #666;">+ ${text}</div>`;
+                        })()}
+                                ${isHistory ? `<a href="#" onclick="openReviewModal('${order.id}', '${item.id}', '${encodeURIComponent(item.name)}'); return false;" style="font-size: 0.75rem; color: var(--primary-color);">Rate Item</a>` : ''}
+                            </div>
+                        </div>
+                   `;
+                }).join('');
+
+                el.innerHTML = `
+                    <div class="order-header">
+                        <div>
+                            <span style="font-weight: 700;">#${order.tokenId}</span>
+                            <div style="font-size: 0.8rem; color: #888;">${date}</div>
+                        </div>
+                        <span class="status-badge ${statusClass}">${order.status}</span>
+                    </div>
+
+                    ${itemsHtml}
+
+                    <div style="border-top: 1px solid #f0f0f0; padding-top: 0.75rem; margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: #666;">Total</span>
+                        <span style="font-weight: 700; font-size: 1.1rem;">₹${order.total.toFixed(2)}</span>
+                    </div>
+
+                    ${isHistory ? `
+                        <button class="reorder-btn" onclick="reorder('${order.id}')">Reorder & Add to Cart</button>
+                    ` : `
+                        <div class="stepper">
+                            <div class="step ${stepState(1)}"><div class="step-dot">1</div><div class="step-label">Queue</div></div>
+                            <div class="step ${stepState(2)}"><div class="step-dot">2</div><div class="step-label">Prep</div></div>
+                            <div class="step ${stepState(3)}"><div class="step-dot">3</div><div class="step-label">Ready</div></div>
+                        </div>
+                    `}
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        // -- Interactions --
+
+        globalThis.switchTab = (tab) => {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.tab-btn[onclick="switchTab('${tab}')"]`).classList.add('active');
+            render();
+        };
+
+        globalThis.reorder = (orderId) => {
+            const orders = state.getOrders();
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                // Add to cart (localStorage)
+                let cart = JSON.parse(localStorage.getItem('nexus_temp_cart') || '[]');
+                order.items.forEach(item => {
+                    cart.push(item);
+                });
+                localStorage.setItem('nexus_temp_cart', JSON.stringify(cart));
+
+                // Show visual feedback or redirect
+                if (confirm('Items added to cart! Go to checkout?')) {
+                    globalThis.location.href = 'checkout.html';
+                }
+            }
+        };
+
+        // Review Logic
+        const reviewModal = document.getElementById('review-modal');
+
+        globalThis.openReviewModal = function (orderId, itemId, itemName) {
+            document.getElementById('review-item-name').textContent = decodeURIComponent(itemName);
+            document.getElementById('review-item-id').value = itemId;
+            document.getElementById('review-order-id').value = orderId;
+            reviewModal.style.display = 'flex';
+        }
+
+        globalThis.closeReviewModal = () => reviewModal.style.display = 'none';
+
+        // Stars
+        document.querySelectorAll('.star-button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const r = e.target.dataset.rating;
+                document.getElementById('review-rating').value = r;
+                document.querySelectorAll('.star-button').forEach(b => {
+                    b.classList.toggle('active', b.dataset.rating <= r);
+                });
+            });
+        });
+
+        document.getElementById('review-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rating = document.getElementById('review-rating').value;
+            if (rating == 0) return alert('Please select a star rating');
+
+            const review = {
+                itemId: document.getElementById('review-item-id').value,
+                orderId: document.getElementById('review-order-id').value,
+                rating: Number.parseInt(rating, 10),
+                text: document.getElementById('review-text').value
+            };
+            state.addReview(review);
+            alert('Review submitted!');
+            closeReviewModal();
+        });
+
+        // Init
+        render();
+        state.listenForUpdates(() => render());
+
+    </script>
+</body>
+
+</html>

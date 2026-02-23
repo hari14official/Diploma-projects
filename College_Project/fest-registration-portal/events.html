@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured Events | MNC Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="events-page-body">
+
+    <!-- Navbar -->
+    <header class="events-navbar">
+        <div class="events-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>MNC<br><small>UNIVERSITY</small></span>
+        </div>
+
+        <nav class="events-nav-links">
+            <a href="index.html">Home</a>
+            <a href="#" class="active" id="nav-events">Events</a>
+            <a href="#" id="nav-services">Services <i class="fa-solid fa-chevron-down"
+                    style="font-size: 0.7rem;"></i></a>
+        </nav>
+
+        <div class="events-nav-actions">
+            <i class="fa-solid fa-search action-icon" id="events-search-opener"></i>
+
+            <!-- Events Search Overlay -->
+            <div class="events-search-overlay" id="events-search-overlay">
+                <div class="events-search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="events-search-input" placeholder="Search events...">
+                    <i class="fa-solid fa-xmark close-search" id="close-events-search"></i>
+                </div>
+            </div>
+
+            <div class="user-profile-dropdown" style="position: relative;">
+                <div class="user-avatar-circle" id="user-profile-btn" role="button" tabindex="0">HA</div>
+
+                <!-- Dropdown Menu -->
+                <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+                    <div class="dropdown-user-info">
+                        <strong id="dropdown-user-name">User</strong>
+                        <span id="dropdown-user-email">email@example.com</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="student-portal.html" class="dropdown-item">My Registrations</a>
+                    <a href="profile.html" class="dropdown-item">Profile</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logout-btn" class="dropdown-item text-danger"><i
+                            class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Events Banner -->
+    <div class="events-hero">
+        <div class="events-hero-content">
+            <div class="events-hero-text">
+                <h1>All Events</h1>
+                <p>Explore our events</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="events-container">
+
+        <div class="section-title">
+            <div class="icon-wrap">
+                <i class="fa-regular fa-bookmark"></i>
+            </div>
+            <h2>Featured Events</h2>
+        </div>
+
+        <div class="events-grid-layout" id="public-events-grid">
+            <!-- Dynamically populated -->
+        </div>
+    </main>
+
+    <!-- Terms/Privacy Modal overlay -->
+    <div id="terms-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card" style="max-width: 600px;">
+            <span class="close-modal" id="close-terms-modal">&times;</span>
+            <div class="auth-container">
+                <h2 class="auth-title" id="terms-title">Terms of Service</h2>
+                <div class="terms-scroll-area" id="terms-body"
+                    style="max-height: 400px; overflow-y: auto; padding-right: 15px; margin-top: 20px; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.6; text-align: left;">
+                    <!-- Content injected by JS -->
+                </div>
+                <button class="btn auth-btn auth-btn-primary" id="accept-terms-btn"
+                    style="margin-top: 30px; background: var(--primary);">
+                    Understand & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Ensure UI is synced on load
+        if (typeof globalThis.syncPortalUI === 'function') {
+            globalThis.syncPortalUI();
+        }
+    </script>
+</body>
+
+</html>

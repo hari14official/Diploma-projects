@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus-Crave | Admin History</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-color: #e0f7fa;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background: #e8f5e9;
+            color: var(--success-color);
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // Auth Guard
+        if (!localStorage.getItem('nexus_admin_token')) {
+            globalThis.location.href = 'admin-login.html';
+        }
+    </script>
+    <div class="container" style="max-width: 900px; padding-bottom: 80px;">
+        <header class="flex justify-between items-center" style="margin-bottom: 1.5rem;">
+            <div class="flex items-center gap-2">
+                <a href="canteen-admin.html" class="btn-icon"
+                    style="background: none; padding: 0; margin-right: 0.5rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                </a>
+                <h1>Order History</h1>
+            </div>
+            <div style="font-weight: 600; color: var(--primary-color);">
+                Total: <span id="total-revenue">₹0.00</span>
+            </div>
+        </header>
+
+        <div id="history-container">
+            <!-- History items injected here -->
+        </div>
+
+        <div id="empty-state"
+            style="text-align: center; color: var(--text-secondary); margin-top: 3rem; display: none;">
+            <p>No completed orders found.</p>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg></span>
+            <span>Menu (Preview)</span>
+        </a>
+        <a href="canteen-admin.html" class="nav-item active">
+            <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg></span>
+            <span>Admin</span>
+        </a>
+    </nav>
+
+    <script type="module">
+        import state from './SharedState.js';
+
+        const container = document.getElementById('history-container');
+        const emptyState = document.getElementById('empty-state');
+        const totalRevenueEl = document.getElementById('total-revenue');
+
+        function renderHistory() {
+            const allOrders = state.getOrders();
+            // Filter strictly for Completed orders for admin history
+            const orders = allOrders.filter(o => o.status === 'Completed').sort((a, b) => b.timestamp - a.timestamp);
+
+            container.innerHTML = '';
+
+            if (orders.length === 0) {
+                emptyState.style.display = 'block';
+                totalRevenueEl.textContent = '₹0.00';
+                return;
+            }
+            emptyState.style.display = 'none';
+
+            let totalRevenue = 0;
+
+            orders.forEach(order => {
+                totalRevenue += order.total;
+                const date = new Date(order.timestamp).toLocaleString();
+
+                const el = document.createElement('div');
+                el.className = 'history-card animate-pop';
+                el.innerHTML = `
+                    <div class="flex justify-between items-start" style="margin-bottom: 0.75rem;">
+                        <div>
+                            <div style="font-weight: 700; font-family: monospace; font-size: 1.1rem;">#${order.tokenId}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary);">${date}</div>
+                        </div>
+                        <div style="text-align: right;">
+                             <div style="font-weight: 700; color: var(--primary-color);">₹${order.total.toFixed(2)}</div>
+                             <span class="status-badge status-completed">Completed</span>
+                        </div>
+                    </div>
+                    
+                    <div style="border-top: 1px solid #eee; padding-top: 0.75rem;">
+                        ${order.items.map(item => {
+                    // Find review for this specific item in this order
+                    const reviews = state.getReviews(item.id);
+
+                    // improved matching: prefer same orderId, but allow fallback for legacy reviews (no orderId) if they match itemId and user hasn't reviewed this item in another order recently (simple approximation)
+                    // actually, for legacy, just picking the *latest* review for that item that has NO orderId might be safer than nothing, OR we just show nothing if we can't be sure.
+                    // Let's stick to the plan: exact match orderId OR match itemId where review.orderId is undefined
+
+                    // improved matching: prefer same orderId, but allow fallback for legacy reviews (no orderId) if they match itemId
+                    let specificReview = reviews.find(r => String(r.orderId) === String(order.id));
+
+                    // Fallback for legacy data: if no review with orderId found, look for one without ANY orderId
+                    if (!specificReview) {
+                        specificReview = reviews.find(r => !r.orderId && String(r.itemId) === String(item.id));
+                    }
+
+                    let reviewHtml = '';
+                    if (specificReview) {
+                        const stars = '★'.repeat(specificReview.rating) + '☆'.repeat(5 - specificReview.rating);
+                        reviewHtml = `
+                                    <div style="margin-top: 0.5rem; background: #fffde7; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #fff9c4;">
+                                        <div class="flex items-center gap-2" style="margin-bottom: 0.25rem;">
+                                            <span style="font-weight: 600; font-size: 0.85rem; color: var(--primary-color);">Guest Rating:</span>
+                                            <span style="color: #ffc107; font-size: 1rem; letter-spacing: 1px;">${stars}</span>
+                                        </div>
+                                        ${specificReview.text ? `<p style="font-size: 0.9rem; color: #555; margin: 0; font-style: italic;">"${specificReview.text}"</p>` : ''}
+                                    </div>
+                                `;
+                    }
+
+                    return `
+                                <div style="margin-bottom: 0.75rem;">
+                                    <div class="flex justify-between" style="font-size: 0.9rem; margin-bottom: 0.25rem; color: #444;">
+                                        <span>${item.qty}x ${item.name}</span>
+                                        <span>₹${(item.price * item.qty).toFixed(2)}</span>
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: #666; margin-left: 0.5rem; margin-bottom: 0.25rem;">
+                                        ${item.spiceLevel ? `<span>🌶️ ${item.spiceLevel}</span> ` : ''}
+                                        ${item.sugarLevel ? `<span>🍬 ${item.sugarLevel}</span> ` : ''}
+                                        ${item.addons && item.addons.length ? `<span>+ ${item.addons.join(', ')}</span>` : ''}
+                                    </div>
+                                    ${reviewHtml}
+                                </div>
+                            `;
+                }).join('')}
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+
+            totalRevenueEl.textContent = '₹' + totalRevenue.toFixed(2);
+        }
+
+        renderHistory();
+        state.listenForUpdates((key) => {
+            if (key === 'nexus_orders' || key === 'nexus_reviews') renderHistory();
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MNC Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Custom Premium Dashboard Styles */
+        .admin-hero {
+            height: 90vh;
+            position: relative;
+            margin-top: -85px;
+            /* Offset for transparent header */
+            z-index: 1;
+        }
+
+        .admin-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .admin-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .admin-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10, 14, 39, 0.4), #0a0e27);
+        }
+
+        .admin-hero-content {
+            padding-top: 45vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 90%;
+            position: relative;
+        }
+
+        .admin-welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 140, 50, 0.2);
+            border: 1px solid var(--primary);
+            padding: 6px 15px;
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .admin-hero-info {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        .dashboard-content-grid {
+            max-width: 1400px;
+            margin: 60px auto 100px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .premium-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: all 0.4s ease;
+        }
+
+        .stat-glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-icon-box {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, rgba(255, 140, 50, 0.2), rgba(0, 204, 204, 0.2));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .stat-details h4 {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-details h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .management-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1100px) {
+            .management-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .premium-panel {
+            background: rgba(25, 20, 45, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .panel-head {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-head h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .panel-head i {
+            color: var(--primary);
+        }
+
+        .panel-body {
+            padding: 30px;
+        }
+
+        /* Form styling refinement */
+        .glass-input-premium {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: white;
+            width: 100%;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .glass-input-premium:focus {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(255, 140, 50, 0.2);
+        }
+
+        /* Table styling refinement */
+        .premium-table-wrap {
+            overflow-x: auto;
+        }
+
+        .premium-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .premium-table th {
+            padding: 15px 20px;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .premium-table tr {
+            transition: all 0.3s;
+        }
+
+        .premium-table td {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .premium-table td:first-child {
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .premium-table td:last-child {
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0 15px 15px 0;
+        }
+
+        .premium-table tr:hover td {
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.005);
+            border-color: rgba(255, 140, 50, 0.3);
+        }
+
+        .event-cat-badge {
+            background: rgba(0, 204, 204, 0.1);
+            color: var(--secondary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Custom Header Styling for Admin */
+        .admin-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .admin-profile-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .admin-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="opacity: 0.3;"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container" style="width: 100%; height: 100vh; border-radius: 0; max-width: 100%;">
+        <!-- Main Navbar -->
+        <header class="main-header transparent-header admin-header">
+            <div class="logo premium-logo landing-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div class="logo-text">
+                    <span class="uni-name">MNC</span>
+                    <span class="uni-sub">UNIVERSITY</span>
+                </div>
+            </div>
+
+            <nav class="desktop-nav">
+                <a href="admin-dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="active-events.html" class="nav-link">Live Portal</a>
+                <a href="admin-registrations.html" class="nav-link">Registrations</a>
+                <a href="admin-settings.html" class="nav-link">Settings</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="admin-profile-btn">
+                    <div class="admin-avatar" id="header-admin-avatar">AD</div>
+                    <span class="welcome-text" id="header-admin-name"
+                        style="color: white; font-weight: 600;">Admin</span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-danger-outline" style="border-radius: 30px;">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <main style="overflow-y: auto; flex: 1; padding-bottom: 50px;">
+            <!-- Hero Section with Slider -->
+            <div class="admin-hero">
+                <div class="admin-hero-bg">
+                    <img src="https://www.collegechalo.com/news/wp-content/uploads/2021/09/TamilNaduAgriUniver.jpg"
+                        alt="College Campus MNC" id="hero-img">
+                </div>
+                <div class="admin-hero-overlay"></div>
+
+                <!-- Slider Arrows -->
+                <button class="slider-arrow left" id="hero-prev"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="slider-arrow right" id="hero-next"><i class="fa-solid fa-chevron-right"></i></button>
+
+                <div class="admin-hero-content">
+                    <div class="admin-welcome-badge">
+                        <i class="fa-solid fa-crown"></i> Administrator Portal
+                    </div>
+                    <h1 class="admin-hero-title" id="admin-welcome-title">Welcome Back, Overseer</h1>
+                    <p class="admin-hero-info" id="hero-subtitle">Manage your campus fests, track student engagement,
+                        and coordinate
+                        upcoming technical and cultural events with ease.</p>
+
+                    <button class="btn btn-primary"
+                        style="margin-top: 30px; padding: 15px 40px; border-radius: 30px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(255, 140, 50, 0.3); display: flex; align-items: center; gap: 10px;"
+                        onclick="window.location.href='create-event.html'">
+                        <i class="fa-solid fa-plus-circle"></i> Create New Event
+                    </button>
+
+                    <!-- Slider Dots -->
+                    <div class="slider-dots" id="hero-dots" style="justify-content: flex-start; margin-top: 30px;">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content-grid">
+                <!-- Statistics Section -->
+                <div class="premium-stats-bar">
+                    <div class="stat-glass-card" onclick="window.location.href='active-events.html'"
+                        style="cursor: pointer;">
+                        <div class="stat-icon-box">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4>Total Events</h4>
+                            <h3 id="total-events">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-glass-card" onclick="window.location.href='admin-registrations.html'"
+                        style="cursor: pointer;">
+                        <div class="stat-icon-box" style="color: var(--secondary); background: rgba(0, 204, 204, 0.1);">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4>Total Registrations</h4>
+                            <h3 id="total-registrations">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-glass-card">
+                        <div class="stat-icon-box" style="color: var(--accent); background: rgba(255, 51, 102, 0.1);">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4>Most Popular</h4>
+                            <h3 id="popular-event">Loading...</h3>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Event Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content glass-card login-modal-card"
+            style="max-width: 500px; padding: 0; overflow-y: auto; border: none; max-height: 90vh;">
+            <div class="panel-head" style="background: rgba(255,255,255,0.05);">
+                <h3 style="margin: 0;">Update Event Data</h3>
+                <span class="close-modal"
+                    style="position: static; font-size: 1.5rem; cursor: pointer; color: rgba(255,255,255,0.5);">&times;</span>
+            </div>
+            <div class="panel-body">
+                <form id="edit-event-form" class="event-form">
+                    <input type="hidden" id="edit-event-id">
+                    <div class="form-group">
+                        <label for="edit-title">Event Title</label>
+                        <input type="text" id="edit-title" class="glass-input-premium" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-category">Category</label>
+                            <select id="edit-category" class="glass-input-premium" required>
+                                <option value="Technical">Technical</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Literary">Literary</option>
+                                <option value="Arts">Arts</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-seats">Seat Limit</label>
+                            <input type="number" id="edit-seats" class="glass-input-premium" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-date">Start Date</label>
+                            <input type="date" id="edit-date" class="glass-input-premium" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-end-date">End Date</label>
+                            <input type="date" id="edit-end-date" class="glass-input-premium" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-time">Event Time</label>
+                            <input type="time" id="edit-time" class="glass-input-premium" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-location">Location</label>
+                            <input type="text" id="edit-location" class="glass-input-premium"
+                                placeholder="Event location" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <span
+                            style="color:rgba(255,255,255,0.6); font-size: 0.85rem; margin-bottom: 10px; display: block;">Registration
+                            Amounts (₹)</span>
+                        <div
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="edit-amount-student"
+                                    style="font-size: 0.75rem; opacity: 0.7;">Student</label>
+                                <input type="number" id="edit-amount-student" class="glass-input-premium"
+                                    style="padding: 8px 12px;" min="0" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="edit-amount-faculty"
+                                    style="font-size: 0.75rem; opacity: 0.7;">Faculty</label>
+                                <input type="number" id="edit-amount-faculty" class="glass-input-premium"
+                                    style="padding: 8px 12px;" min="0" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="edit-amount-external"
+                                    style="font-size: 0.75rem; opacity: 0.7;">External</label>
+                                <input type="number" id="edit-amount-external" class="glass-input-premium"
+                                    style="padding: 8px 12px;" min="0" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="edit-amount-sponsor"
+                                    style="font-size: 0.75rem; opacity: 0.7;">Sponsor</label>
+                                <input type="number" id="edit-amount-sponsor" class="glass-input-premium"
+                                    style="padding: 8px 12px;" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-description">Description</label>
+                        <textarea id="edit-description" class="glass-input-premium" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width" style="padding: 15px;">Update &
+                        Sync</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
